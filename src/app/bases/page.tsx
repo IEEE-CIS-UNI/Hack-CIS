@@ -174,7 +174,7 @@ export default function BasesPage() {
             <ul>
               <li>De <B>2 a 4 integrantes</B>, que estén inscritos en la hackathon y no tengan otro equipo.</li>
               <li>
-                <B>La plataforma de equipos abre el miércoles 25 de noviembre a las 8:00 p. m.</B> y cierra el <B>sábado 28 a las 11:59 p. m.</B> (hora de Lima). Las 100 horas empiezan igual a las 00:00 del sábado. Ahí cada quien crea su equipo o se une a uno; el track se elige después.
+                <B>La plataforma de equipos abre el miércoles 25 de noviembre a las 8:00 p. m.</B> y cierra el <B>domingo 29 a las 11:00 a. m.</B> (hora de Lima). Las 100 horas empiezan igual a las 00:00 del sábado. Ahí cada quien crea su equipo o se une a uno; el track se elige después.
               </li>
               <li>
                 <B>A pedido de ustedes, ya no es obligatorio</B> que el equipo tenga carreras o
@@ -188,7 +188,7 @@ export default function BasesPage() {
               </li>
               <li>
                 Lo elige la <B>persona líder</B> para todo el equipo, que necesita al menos <B>2 integrantes</B>, es decir, 2 personas en total contando a la persona líder. La elección
-                se activa en vivo cuando terminan los tres pitches y <B>cierra el domingo 29 a las 12:00 m.</B>
+                se activa en vivo cuando terminan los tres pitches y <B>cierra el domingo 29 a las 12:00 m.</B> <B>El equipo que no tenga track a esa hora no participa.</B>
               </li>
               <li>
                 <B>Fintech acepta hasta la mitad de los equipos habilitados</B> (los que tienen 2 o más integrantes, redondeando hacia arriba), con un <B>máximo de 40</B>, por orden de elección. Energía y Educación no tienen tope.
@@ -356,6 +356,9 @@ export default function BasesPage() {
             <ul>
               <li>
                 <Cinta chica /> <B>27 de noviembre:</B> el armado de equipos se amplió hasta el sábado 28 a las 11:59 p. m. y la elección de track, hasta el domingo 29 a las 12:00 m.
+              </li>
+              <li>
+                <B>28 de noviembre (tarde):</B> el armado de equipos se amplió hasta el <B>domingo 29 a las 11:00 a. m.</B> La elección de track sigue cerrando ese día a las 12:00 m., y el equipo que no tenga track a esa hora no participa.
               </li>
               <li>
                 <B>28 de noviembre:</B> por motivos de fuerza mayor, los sponsors tienen dificultades para compartir los datos de los retos, así que el cierre de la entrega pasa del miércoles 2 de diciembre a las 4:00 a. m. a las <B>4:00 p. m.</B> (12 horas más). El inicio no cambia.
