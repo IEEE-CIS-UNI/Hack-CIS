@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Download, ExternalLink, Loader2, Lock, LogIn } from "lucide-react";
+import { ArrowRight, Copy, Download, ExternalLink, Loader2, Lock, LogIn } from "lucide-react";
 import { navegador } from "@/lib/supabase";
 import { llamar } from "@/lib/equipos";
 import { LINKS } from "@/lib/config";
@@ -17,8 +17,11 @@ type Material = { estado: "ok"; items: Item[]; bloqueados: number; canal_bloquea
 type Vista = { f: "cargando" } | { f: "sinSesion" } | { f: "error" } | { f: "listo"; m: Material };
 
 function descargar(nombre: string, contenido: string) {
-  // la marca inicial hace que Excel lea bien las tildes
-  const url = URL.createObjectURL(new Blob(["﻿" + contenido.replace(/^﻿/, "")], { type: "text/csv;charset=utf-8" }));
+  // Excel (.xlsx) llega en base64; en los CSV, la marca inicial hace que Excel lea bien las tildes
+  const blob = nombre.endsWith(".xlsx")
+    ? new Blob([Uint8Array.from(atob(contenido), (c) => c.charCodeAt(0))], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" })
+    : new Blob(["﻿" + contenido.replace(/^﻿/, "")], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -26,6 +29,7 @@ function descargar(nombre: string, contenido: string) {
 
 export default function DataTrack({ slug }: { slug: string }) {
   const [vista, setVista] = useState<Vista>({ f: "cargando" });
+  const [copiado, setCopiado] = useState("");
 
   const cargar = useCallback(async () => {
     try {
@@ -75,6 +79,7 @@ export default function DataTrack({ slug }: { slug: string }) {
                     {i.confidencial && <small>Confidencial: solo para tu equipo y solo para este reto.</small>}
                   </div>
                   {i.url && <a className={s.boton} href={i.url} target="_blank" rel="noopener noreferrer">Abrir <ExternalLink size={14} aria-hidden /></a>}
+                  {i.contenido && !i.archivo && <button type="button" className={s.boton} onClick={() => navigator.clipboard.writeText(i.contenido!).then(() => setCopiado(i.titulo), () => window.prompt("Copia el valor:", i.contenido!))}>{copiado === i.titulo ? "Copiado" : "Copiar"} <Copy size={14} aria-hidden /></button>}
                   {i.contenido && i.archivo && <button type="button" className={s.boton} onClick={() => descargar(i.archivo!, i.contenido!)}>Descargar <Download size={14} aria-hidden /></button>}
                 </li>
               ))}
