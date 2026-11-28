@@ -17,5 +17,5 @@
 .canal h4 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; color: #fff; }
 .canal p { margin: 0 0 12px; }
 .canal p:last-child { margin-bottom: 0; }
-.canal > a { margin: 0 0 14px; white-space: normal; text-align: center; }
+.canal > a { display: flex; width: fit-content; max-width: 100%; margin: 0 0 14px; white-space: normal; text-align: center; }
 .canal p a { color: #c9b6ff; text-decoration: underline; }

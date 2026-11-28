@@ -92,7 +92,9 @@ export default function DataTrack({ slug }: { slug: string }) {
 
       <div className={s.canal}>
         <h4>Canales oficiales del track</h4>
-        <p>En unas horas se unirán los responsables de cada reto para resolver sus consultas.</p>
+        <p>¿Una duda sobre su proyecto? Pregunten en privado a los responsables del reto: solo la ve su equipo.</p>
+        <Link href="/consultas" className={s.boton}><Lock size={14} aria-hidden /> Consulta privada</Link>
+        <p style={{ marginTop: 16 }}>Para dudas generales y avisos del track, usen el grupo de WhatsApp y Discord.</p>
         {vista.f === "listo" && vista.m.estado === "ok" && (
           <>
             {vista.m.items.filter((i) => i.tipo === "canal" && i.url).map((i) => (
