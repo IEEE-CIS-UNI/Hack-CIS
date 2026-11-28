@@ -67,7 +67,7 @@ export function TrackList() {
           <p className="tk-desc">{CLOUD.desc}</p>
         </div>
         <div className="tk-meta">
-          <Link href="/tracks/cloud" className="tk-more" aria-label="Conocer más sobre el track de Educación, con Manantial">
+          <Link href="/tracks/educacion" className="tk-more" aria-label="Conocer más sobre el track de Educación, con Manantial">
             Click aquí para conocer más <ArrowRight aria-hidden size={13} />
           </Link>
           <span className="tk-power">
