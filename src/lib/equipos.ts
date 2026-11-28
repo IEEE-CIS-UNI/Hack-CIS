@@ -52,6 +52,8 @@ const ERRORES: Record<string, string> = {
   frase_larga: "La frase puede tener hasta 140 caracteres.",
   idea_larga: "La idea puede tener hasta 1500 caracteres.",
   entrega_cerrada: "La entrega solo está habilitada del sábado 28 de noviembre a las 00:00 al miércoles 2 de diciembre a las 4:00 p. m.",
+  demo_incompleto: "Para el usuario de prueba completen el enlace, el usuario y la contraseña.",
+  demo_largo: "El usuario o la contraseña de prueba son demasiado largos.",
 };
 
 export const motivoDe = (mensaje: string) => {
@@ -97,5 +99,5 @@ export type Miembro = {
 export type MiEquipoDetalle = {
   id: string; nombre: string; descripcion: string | null; buscando: string[]; abierto: boolean; soy_lider: boolean; n: number;
   track: null | { slug: string; nombre: string; sponsor: string | null; abre: string | null; cierra: string | null };
-  whatsapp_url: string | null; repo_url: string | null; slides_url: string | null; video_url: string | null; idea: string | null; miembros: Miembro[];
+  whatsapp_url: string | null; repo_url: string | null; slides_url: string | null; video_url: string | null; idea: string | null; demo_url?: string | null; demo_usuario?: string | null; demo_clave?: string | null; miembros: Miembro[];
 };

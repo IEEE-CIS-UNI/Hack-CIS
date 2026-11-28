@@ -44,6 +44,7 @@ export default function MiEquipo() {
   const [abierto, setAbierto] = useState(true); const [whatsapp, setWhatsapp] = useState("");
   // entregables
   const [repo, setRepo] = useState(""); const [slides, setSlides] = useState(""); const [video, setVideo] = useState(""); const [idea, setIdea] = useState("");
+  const [demo, setDemo] = useState(""); const [pideUsuario, setPideUsuario] = useState(false); const [demoUsuario, setDemoUsuario] = useState(""); const [demoClave, setDemoClave] = useState("");
   const [trackElegido, setTrackElegido] = useState("");
 
   const cargar = useCallback(async () => {
@@ -59,7 +60,7 @@ export default function MiEquipo() {
     const t = d.data;
     setEq(t);
     setNombre(t.nombre); setDescripcion(t.descripcion ?? ""); setBusco(t.buscando); setAbierto(t.abierto); setWhatsapp(t.whatsapp_url ?? "");
-    setRepo(t.repo_url ?? ""); setSlides(t.slides_url ?? ""); setVideo(t.video_url ?? ""); setIdea(t.idea ?? ""); setTrackElegido(t.track?.slug ?? "");
+    setRepo(t.repo_url ?? ""); setSlides(t.slides_url ?? ""); setVideo(t.video_url ?? ""); setIdea(t.idea ?? ""); setDemo(t.demo_url ?? ""); setPideUsuario(!!t.demo_usuario); setDemoUsuario(t.demo_usuario ?? ""); setDemoClave(t.demo_clave ?? ""); setTrackElegido(t.track?.slug ?? "");
     const [pe, tr] = await Promise.all([
       llamar<Pendientes>("equipo_pendientes"),
       navegador().from("tracks").select("slug, name, sponsor_name, opens_at, closes_at").eq("revealed", true).order("position"),
@@ -223,8 +224,16 @@ export default function MiEquipo() {
           <div className={s.campo}><label htmlFor="e-repo">Enlace del repositorio (GitHub, GitLab…)</label><input id="e-repo" className="rg-input" value={repo} onChange={(ev) => setRepo(ev.target.value)} placeholder="https://github.com/su-equipo/su-proyecto" /></div>
           <div className={s.campo}><label htmlFor="e-sl">Enlace al PDF de las láminas (Drive, Canva…)</label><input id="e-sl" className="rg-input" value={slides} onChange={(ev) => setSlides(ev.target.value)} placeholder="https://drive.google.com/..." /><small>Asegúrate de que el enlace permita ver el archivo sin pedir permiso.</small></div>
           <div className={s.campo}><label htmlFor="e-vid">Enlace del video demo (YouTube, Drive…)</label><input id="e-vid" className="rg-input" value={video} onChange={(ev) => setVideo(ev.target.value)} placeholder="https://youtu.be/..." /><small>Máximo 1 minuto. Si es de Drive, permite verlo sin pedir permiso; en YouTube puede ser «no listado».</small></div>
+          <div className={s.campo}><label htmlFor="e-demo">Proyecto desplegado (opcional)</label><input id="e-demo" className="rg-input" value={demo} onChange={(ev) => setDemo(ev.target.value)} placeholder="https://miproyecto.com" /><small>No suma ni resta puntos tenerlo. El repositorio y el video siguen siendo la entrega oficial.</small></div>
+          {demo.trim() && <label className="rg-consent" style={{ marginTop: 12 }}><input type="checkbox" checked={pideUsuario} onChange={(ev) => setPideUsuario(ev.target.checked)} /><span>Para entrar se necesita un usuario de prueba.</span></label>}
+          {demo.trim() && pideUsuario && (
+            <>
+              <div className={s.campo}><label htmlFor="e-du">Usuario de prueba</label><input id="e-du" className="rg-input" maxLength={120} autoComplete="off" value={demoUsuario} onChange={(ev) => setDemoUsuario(ev.target.value)} placeholder="demo@miproyecto.com" /></div>
+              <div className={s.campo}><label htmlFor="e-dc">Contraseña de prueba</label><input id="e-dc" className="rg-input" maxLength={120} autoComplete="off" value={demoClave} onChange={(ev) => setDemoClave(ev.target.value)} /><small>Creen una cuenta solo para la revisión. Nunca pongan una contraseña personal.</small></div>
+            </>
+          )}
           <div className={s.campo}><label htmlFor="e-idea">La idea en pocas líneas</label><textarea id="e-idea" className="rg-input" rows={4} maxLength={1500} value={idea} onChange={(ev) => setIdea(ev.target.value)} placeholder="¿Qué problema resuelven y cómo?" /><small>{idea.length}/1500</small></div>
-          {ahora <= Date.parse(ENTREGA_CIERRA) ? <div className="rg-actions"><Boton solido ocupado={ocupado === "entregar"} alClick={() => accion("entregar", () => llamar("equipo_entregar", { p_repo: repo, p_slides: slides, p_idea: idea, p_video: video }), "Entregables guardados.")}>Guardar entregables</Boton></div> : <p className={s.sub}><b style={{ color: "#fff" }}>La entrega ya cerró.</b></p>}
+          {ahora <= Date.parse(ENTREGA_CIERRA) ? <div className="rg-actions"><Boton solido ocupado={ocupado === "entregar"} alClick={() => accion("entregar", () => llamar("equipo_entregar", { p_repo: repo, p_slides: slides, p_idea: idea, p_video: video, p_demo: demo, p_demo_usuario: demo.trim() && pideUsuario ? demoUsuario : "", p_demo_clave: demo.trim() && pideUsuario ? demoClave : "" }), "Entregables guardados.")}>Guardar entregables</Boton></div> : <p className={s.sub}><b style={{ color: "#fff" }}>La entrega ya cerró.</b></p>}
         </div>
       )}
 

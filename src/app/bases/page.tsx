@@ -146,7 +146,7 @@ export default function BasesPage() {
                 <B>Build · todos los equipos construyen</B> — 112 horas, <B>del sábado 28 de noviembre a las 00:00 al miércoles 2 de diciembre a las 4:00 p. m.</B> (hora de Lima). Después de la presentación de retos del viernes 27 pueden planificar y diseñar; el reloj y los commits cuentan desde las 00:00 del sábado. La solución debe responder al reto que el sponsor presenta ese viernes; puedes apoyarte en herramientas, librerías y código abierto existentes.
               </li>
               <li>
-                <B>Entrega</B> — hasta el <B>miércoles 2 de diciembre a las 4:00 p. m.</B>, en la página <Link href="/equipos/mi-equipo">«Mi equipo»</Link>: <B>repositorio</B> (no valen los commits fuera del plazo), <B>video demo de máximo 1 minuto</B> y <B>láminas en PDF, máximo 7</B>. Sin equipo no se puede entregar.
+                <B>Entrega</B> — hasta el <B>miércoles 2 de diciembre a las 4:00 p. m.</B>, en la página <Link href="/equipos/mi-equipo">«Mi equipo»</Link>: <B>repositorio</B> (no valen los commits fuera del plazo), <B>video demo de máximo 1 minuto</B> y <B>láminas en PDF, máximo 7</B>. De forma opcional, el enlace del proyecto desplegado (con un usuario de prueba si lo requiere); tenerlo no suma ni resta puntos. Sin equipo no se puede entregar.
               </li>
               <li>
                 <B>Revisión</B> — del miércoles 2 al viernes 4 de diciembre, la organización revisa los proyectos entregados.
