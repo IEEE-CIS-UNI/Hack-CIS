@@ -233,6 +233,7 @@ export default function BasesPage() {
                 </tbody>
               </table>
             </div>
+            <p><B>Desempate:</B> mayor puntaje en «Impacto en el negocio»; si sigue el empate, decide el jurado del sponsor del track.</p>
             <p className="mt-4 font-bold text-white">Premios</p>
             <p>Premios confirmados hasta ahora. Se entregan <B>en vivo en la Gran Final</B> o, a más tardar, en <B>5 días hábiles</B>:</p>
             <ul>

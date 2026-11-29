@@ -1,0 +1,30 @@
+/* /mentorias: galería con foto en órbita y esquinas, como las cards de las sesiones. */
+.col { display: grid; gap: 22px; margin-top: 22px; }
+.intro { margin: 0; color: var(--mist); max-width: 60ch; }
+.intro b { color: #fff; }
+.aviso { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; color: #fff; margin: 0; }
+.aviso p { margin: 0; }
+.aviso a { margin: 0; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px 20px; border-bottom: 1px solid rgba(182, 156, 255, .3); }
+.filtros button { padding: 10px 2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--mist); font: 600 .9rem var(--body); cursor: pointer; }
+.filtros button[aria-pressed="true"] { color: #fff; border-bottom-color: var(--lav); }
+.vacio { padding: 40px 20px; border: 1px dashed rgba(182, 156, 255, .4); border-radius: 18px; text-align: center; color: var(--mist); }
+.rejilla { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.card { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; padding: 34px 22px 26px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--tone) 38%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 12%, transparent), rgba(18, 7, 31, .85) 55%); }
+.card::before, .card::after { content: ""; position: absolute; bottom: 12px; width: 16px; height: 16px; border: 0 solid var(--tone); opacity: .6; }
+.card::before { left: 12px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
+.card::after { right: 12px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
+.foto { position: relative; width: 112px; height: 112px; margin-bottom: 24px; }
+.foto::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--tone) 70%, transparent); }
+.foto img, .foto span { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 2px solid var(--tone); }
+.foto span { display: flex; align-items: center; justify-content: center; font: 700 2.4rem var(--display); color: #fff; background: radial-gradient(circle, color-mix(in srgb, var(--tone) 35%, transparent), #12071f 75%); }
+.enfoque { margin: 0; font: 400 .56rem var(--tech); letter-spacing: .2em; text-transform: uppercase; color: var(--tone); }
+.card h2 { margin: 10px 0 0; font: 700 1.7rem/1.05 var(--display); text-transform: uppercase; color: var(--ink); overflow-wrap: anywhere; }
+.cargo { margin: 6px 0 0; font-size: .82rem; color: var(--mist); }
+.titulo { margin: 14px 0 0; font-weight: 700; color: #fff; line-height: 1.35; }
+.bio { margin: 8px 0 0; font-size: .86rem; line-height: 1.5; color: var(--mist); }
+.horario { display: flex; gap: 7px; align-items: baseline; justify-content: center; margin: 14px 0 0; font-size: .8rem; color: var(--lav); }
+.horario svg { flex: none; align-self: center; }
+.pie { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: auto; padding-top: 20px; }
+.pie a:global(.more) { margin: 0; }
+.linkedin { font-size: .8rem; color: var(--lav); text-decoration: underline; }
