@@ -546,6 +546,7 @@ body{-webkit-font-smoothing:antialiased}
 @media (min-width:900px){
   .sd-row{grid-template-columns:1.1fr .9fr;align-items:start}
   .sd-row2{grid-template-columns:.9fr 1.1fr}
+  .sd-solo{grid-template-columns:minmax(0,860px)}
   .sd-info{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:420px){.sd-speakers{grid-template-columns:1fr}}

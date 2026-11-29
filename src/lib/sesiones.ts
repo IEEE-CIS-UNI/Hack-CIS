@@ -26,7 +26,7 @@ export type DatosSesion = {
   workshop?: string; // enfoque del workshop según la ponencia; si falta, se usa `resumen`
   ideas: string[];
   video?: string; // ID del video de YouTube; sin él se muestra «Próximamente»
-  bloques?: Bloque[]; // agenda de la sesión; si falta, se muestran los bloques «por definir»
+  bloques?: Bloque[]; // agenda de la sesión; si falta, la sección no se muestra
   ponentes: Ponente[]; // solo confirmados (uno por sesión)
 };
 
@@ -105,6 +105,7 @@ export const DATOS_SESION: Record<string, DatosSesion> = {
   },
   "03": {
     fecha: "Mié 25/11",
+    video: "xO2XSVgfF8I",
     hora: "4:00 pm",
     horario: "4:00 pm – 7:00 pm",
     tone: "#d946ef",
@@ -126,6 +127,7 @@ export const DATOS_SESION: Record<string, DatosSesion> = {
   },
   "04": {
     fecha: "Jue 26/11",
+    video: "tlh6NOOoa28",
     hora: "7:00 pm",
     horario: "7:00 pm – 10:00 pm",
     tone: "#8b5cf6",
@@ -144,6 +146,7 @@ export const DATOS_SESION: Record<string, DatosSesion> = {
   },
   "05": {
     fecha: "Vie 27/11",
+    video: "-HQnB5VatOQ",
     hora: "5:00 pm",
     horario: "5:00 pm – 8:00 pm",
     tone: "#22c7ee",
@@ -162,9 +165,3 @@ export const DATOS_SESION: Record<string, DatosSesion> = {
     ],
   },
 };
-
-/** Estructura interna de cada sesión. Aún no hay agenda explícita: 4 bloques por definir. */
-export const BLOQUES: Bloque[] = [1, 2, 3, 4].map(() => ({
-  title: "Por definir",
-  desc: "Contenido por definir.",
-}));

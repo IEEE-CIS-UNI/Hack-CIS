@@ -8,7 +8,7 @@ import BotonInscripcion from "@/components/BotonInscripcion";
 import PageShell from "@/components/PageShell";
 import UnirseZoom from "@/components/UnirseZoom";
 import { SESIONES, sesionPorN } from "@/lib/contenido";
-import { BLOQUES, DATOS_SESION } from "@/lib/sesiones";
+import { DATOS_SESION } from "@/lib/sesiones";
 
 /** Solo existen las sesiones del catálogo: cualquier otra ruta es 404. */
 export const dynamicParams = false;
@@ -142,19 +142,22 @@ export default async function SesionPage({ params }: { params: Promise<{ n: stri
         <UnirseZoom slug={sesion.slug} n={sesion.n} fecha={d.fecha} horario={d.horario} />
 
         {/* Estructura interna de la sesión (izquierda) y video (derecha) */}
-        <div className="sd-row sd-row2">
-          <section aria-labelledby="sd-tl">
-            <h2 id="sd-tl" className="sd-h">Cómo se desarrolla la sesión</h2>
-            <ol className="sd-tl">
-              {(d.bloques ?? BLOQUES).map((b, k) => (
-                <li key={`${k}-${b.title}`}>
-                  <span className="sd-when">Bloque {k + 1}</span>
-                  <h3>{b.title}</h3>
-                  <p>{b.desc}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
+        {/* Sin agenda cargada, la sección de bloques no se muestra y el video ocupa la fila. */}
+        <div className={d.bloques ? "sd-row sd-row2" : "sd-row sd-solo"}>
+          {d.bloques && (
+            <section aria-labelledby="sd-tl">
+              <h2 id="sd-tl" className="sd-h">Cómo se desarrolla la sesión</h2>
+              <ol className="sd-tl">
+                {d.bloques.map((b, k) => (
+                  <li key={`${k}-${b.title}`}>
+                    <span className="sd-when">Bloque {k + 1}</span>
+                    <h3>{b.title}</h3>
+                    <p>{b.desc}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
 
           <section aria-labelledby="sd-vd">
             <h2 id="sd-vd" className="sd-h">Mírala en YouTube</h2>
