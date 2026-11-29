@@ -355,13 +355,13 @@ export default function BasesPage() {
             </p>
             <ul>
               <li>
-                <Cinta chica /> <B>27 de noviembre:</B> el armado de equipos se amplió hasta el sábado 28 a las 11:59 p. m. y la elección de track, hasta el domingo 29 a las 12:00 m.
-              </li>
-              <li>
-                <B>28 de noviembre (tarde):</B> el armado de equipos se amplió hasta el <B>domingo 29 a las 11:00 a. m.</B> La elección de track sigue cerrando ese día a las 12:00 m., y el equipo que no tenga track a esa hora no participa.
+                <Cinta chica /> <B>28 de noviembre (tarde):</B> el armado de equipos se amplió hasta el <B>domingo 29 a las 11:00 a. m.</B> La elección de track sigue cerrando ese día a las 12:00 m., y el equipo que no tenga track a esa hora no participa.
               </li>
               <li>
                 <B>28 de noviembre:</B> por motivos de fuerza mayor, los sponsors tienen dificultades para compartir los datos de los retos, así que el cierre de la entrega pasa del miércoles 2 de diciembre a las 4:00 a. m. a las <B>4:00 p. m.</B> (12 horas más). El inicio no cambia.
+              </li>
+              <li>
+                <B>27 de noviembre:</B> el armado de equipos se amplió hasta el sábado 28 a las 11:59 p. m. y la elección de track, hasta el domingo 29 a las 12:00 m.
               </li>
               <li>
                 <B>26 de noviembre:</B> a pedido del público y por el gran interés, se eliminó el filtro de 25 equipos (<B>todos los equipos construyen</B>) y el armado de equipos se amplió hasta el viernes 27 a las 8:30 p. m. Se fijó la asistencia mínima a la Gran Final y Fintech pasa a aceptar hasta la mitad de los equipos habilitados (máximo 40). Las 100 horas van del sábado 28 de noviembre a las 00:00 al miércoles 2 de diciembre a las 4:00 a. m. y los 15 finalistas se anuncian el mismo día de la Gran Final.
