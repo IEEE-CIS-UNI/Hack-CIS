@@ -215,9 +215,9 @@ export default function BasesPage() {
             </div>
             <p className="mt-4 font-bold text-white">Proceso de selección</p>
             <ul>
-              <li>Cada proyecto lo revisan <B>2 revisores internos</B> por separado; el puntaje final es el <B>promedio</B>.</li>
+              <li>Son finalistas <B>5 equipos por track</B>. Los elige el <B>jurado del track</B>, de la empresa sponsor, entre los proyectos entregados en su track.</li>
+              <li>En el track donde el jurado del sponsor no pueda revisar, cada proyecto lo revisan <B>2 revisores internos</B> por separado; el puntaje final es el <B>promedio</B> y pasan los 5 mejores.</li>
               <li>Si la diferencia entre ambos supera los <B>15 puntos</B>, un <B>tercer revisor</B> también lo puntúa y se promedian los dos puntajes más cercanos.</li>
-              <li>Son finalistas los <B>5 mejores de cada track</B>. En Fintech, los 5 los elige <B>Millennium</B> entre los proyectos entregados en su track.</li>
               <li><B>Desempate:</B> mayor puntaje en «Prototipo funcionando»; si sigue el empate, en «Viabilidad técnica y de negocio».</li>
               <li><B>Conflicto de interés:</B> quien revisa lo declara si conoce a un equipo, y no lo puntúa.</li>
               <li>Los 15 finalistas se anuncian el sábado 5, temprano, en la Gran Final.</li>
