@@ -1,0 +1,48 @@
+/* /revision: jurados, revisores y organización. */
+.col { display: grid; gap: 18px; margin-top: 24px; }
+.campos { display: grid; gap: 14px; margin-top: 12px; }
+.cabecera { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+.botones, .pestanas, .enlaces, .pie { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pestanas { border-bottom: 1px solid rgba(182, 156, 255, .3); }
+.pestanas button { padding: 10px 4px; margin-right: 12px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--mist); font: 600 .95rem var(--body); cursor: pointer; }
+.pestanas button[aria-pressed="true"] { color: #fff; border-bottom-color: var(--lav); }
+.admin { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; }
+.admin label { display: grid; gap: 6px; font-size: .8rem; color: var(--lav); }
+.admin p { margin: 0; font-size: .85rem; color: var(--mist); }
+.admin p b { color: #fff; }
+.vacio { padding: 30px; border: 1px dashed rgba(182, 156, 255, .4); border-radius: 16px; text-align: center; color: var(--mist); }
+.lista { border-top: 1px solid rgba(182, 156, 255, .25); }
+.proyecto { border-bottom: 1px solid rgba(182, 156, 255, .25); min-width: 0; }
+.proyecto summary { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; padding: 16px 4px; cursor: pointer; }
+.nombre { flex: 1 1 200px; font: 700 1.3rem/1.15 var(--display); text-transform: uppercase; color: #fff; overflow-wrap: anywhere; }
+.estado { font-size: .85rem; color: var(--lav); font-variant-numeric: tabular-nums; }
+.finalista { font-size: .8rem; color: #8ef0b8; }
+.cuerpo { display: grid; gap: 14px; padding: 0 4px 22px; }
+.cuerpo form { display: grid; gap: 14px; }
+.falta { font-size: .82rem; color: #ffd95a; }
+.demo, .idea, .gente { margin: 0; font-size: .86rem; line-height: 1.5; color: var(--mist); overflow-wrap: anywhere; white-space: pre-line; }
+.demo code { color: #fff; }
+.gente { color: var(--lav); }
+.rubrica { display: grid; gap: 10px; }
+.rubrica label { display: grid; grid-template-columns: 1fr 92px 46px; gap: 10px; align-items: center; font-size: .9rem; color: #e8defe; }
+.rubrica small { color: var(--lav); }
+.total { font: 700 1.5rem var(--display); color: #fff; font-variant-numeric: tabular-nums; }
+.enlaceBoton { justify-self: start; padding: 0; border: 0; background: none; color: var(--lav); font: 500 .82rem var(--body); text-decoration: underline; cursor: pointer; text-align: left; }
+.notas { display: grid; gap: 8px; }
+.notas p { margin: 0; font-size: .86rem; color: var(--mist); }
+.notas b { color: #fff; }
+.notas span { display: block; overflow-wrap: anywhere; }
+.notas select { justify-self: start; }
+.top { max-width: 640px; }
+.top h2 { margin: 0 0 8px; font: 700 1.5rem var(--display); text-transform: uppercase; color: #fff; }
+.top ol { list-style: decimal; margin: 0; padding: 0 0 0 1.4em; color: var(--lav); }
+.top li { padding: 6px 0; border-bottom: 1px solid rgba(182, 156, 255, .18); }
+.top li span { color: #fff; overflow-wrap: anywhere; }
+.top li small { margin-left: 8px; color: #8ef0b8; }
+.top li b { float: right; margin-left: 12px; color: #fff; font-variant-numeric: tabular-nums; }
+.top p { margin: 8px 0 0; font-size: .8rem; color: var(--mist); }
+/* .rg-input es la letra gigante del registro: aquí van campos compactos */
+.col input:global(.rg-input), .col select:global(.rg-input), .col textarea:global(.rg-input) { width: 100%; padding: 8px 12px; border: 1px solid rgba(182, 156, 255, .4); border-radius: 10px; background-color: rgba(18, 7, 31, .85); font: 500 1rem/1.4 var(--body); color: #fff; }
+.col select:global(.rg-input) { width: auto; min-width: 240px; max-width: 100%; }
+.col textarea:global(.rg-input)::placeholder { color: var(--mist); font: 400 .9rem var(--body); }
+.rubrica { max-width: 560px; }
