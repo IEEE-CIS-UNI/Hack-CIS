@@ -271,7 +271,7 @@ export async function dibujarBanner(datos: DatosBanner): Promise<Blob | null> {
   // ── pie ──
   ctx.fillStyle = "#ececf3";
   ctx.font = `700 34px ${antonio}`;
-  ctx.fillText("THE AGENTIC ERA · HACKATHON 100 H · 30 NOV – 5 DIC", ANCHO / 2, ALTO - 78);
+  ctx.fillText("THE AGENTIC ERA · HACKATHON 100 H · 28 NOV – 5 DIC", ANCHO / 2, ALTO - 78);
   ctx.fillStyle = "#b69cff";
   ctx.font = `20px ${michroma}`;
   ctx.fillText("h a c k c i s . l a t", ANCHO / 2, ALTO - 38);
