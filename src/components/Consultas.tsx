@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * /consultas (supabase/050): canal privado entre el líder de cada equipo y los responsables de su track. La base decide
+ * /consultas (supabase/050 y 055): canal privado entre cada equipo y los responsables de su track. La base decide
  * quién ve qué. Se actualiza sola cada 20 segundos sin borrar lo que se esté escribiendo.
  */
 import { useCallback, useEffect, useState } from "react";
@@ -90,7 +90,8 @@ export default function Consultas() {
   }
 
   const atiende = datos.rol === "responsable" || datos.rol === "organizacion";
-  const escribe = atiende || datos.rol === "lider";
+  const delEquipo = datos.rol === "lider" || datos.rol === "integrante";
+  const escribe = atiende || delEquipo;
   const org = datos.rol === "organizacion";
   const abiertas = datos.consultas.filter((c) => !c.resuelta);
   const resueltas = datos.consultas.filter((c) => c.resuelta);
@@ -122,8 +123,8 @@ export default function Consultas() {
       )}
 
       {datos.rol === "sin_equipo" && <div className="box"><p className="rg-help" style={{ marginTop: 0 }}>Las consultas son por equipo. Primero arma o únete a uno.</p><div className="rg-actions"><Link href="/equipos" className="more solid">Ir a equipos</Link></div></div>}
-      {datos.rol === "lider" && !datos.puede_crear && <div className="box"><p className="rg-help" style={{ marginTop: 0 }}>Para consultar a los responsables, primero elijan su track.</p><div className="rg-actions"><Link href="/equipos/mi-equipo" className="more solid">Elegir track</Link></div></div>}
-      {datos.rol === "integrante" && <p className="rg-help">Aquí ves las consultas de <b>{datos.equipo}</b>. Las abre y responde la persona líder.</p>}
+      {delEquipo && !datos.puede_crear && <div className="box"><p className="rg-help" style={{ marginTop: 0 }}>Para consultar a los responsables, su equipo necesita tener un track.</p><div className="rg-actions"><Link href="/equipos/mi-equipo" className="more solid">Ir a mi equipo</Link></div></div>}
+      {delEquipo && datos.puede_crear && <p className="rg-help">Consultas de <b>{datos.equipo}</b>. Cualquier integrante puede preguntar. <b>Pónganse de acuerdo antes de enviar</b> y junten sus dudas, para que puedan resolvérselas todas.</p>}
 
       {datos.puede_crear && (
         <form className="box" onSubmit={(e) => { e.preventDefault(); accion("crear", "consulta_crear", { p_titulo: titulo, p_texto: texto }, () => { setTitulo(""); setTexto(""); setMsg("Consulta enviada. La respuesta aparecerá aquí."); }); }}>
@@ -131,7 +132,7 @@ export default function Consultas() {
           <p className="rg-help" style={{ marginTop: 0, fontSize: ".9rem" }}>Solo la ven tu equipo, los responsables de tu track y la organización.</p>
           <div className={s.campos}>
             <input className="rg-input" required maxLength={120} placeholder="En una línea, ¿qué necesitas?" aria-label="Título" value={titulo} onChange={(e) => setTitulo(e.target.value)} />
-            <textarea className="rg-input" required rows={4} maxLength={2000} placeholder="Cuenta el detalle de tu duda" aria-label="Detalle" value={texto} onChange={(e) => setTexto(e.target.value)} />
+            <textarea className="rg-input" required rows={4} maxLength={2000} placeholder="Junten aquí las dudas del equipo, con el detalle" aria-label="Detalle" value={texto} onChange={(e) => setTexto(e.target.value)} />
           </div>
           <div className="rg-actions"><button type="submit" className="more solid" disabled={ocupado === "crear"}><Send aria-hidden size={14} /> Enviar consulta</button></div>
         </form>
