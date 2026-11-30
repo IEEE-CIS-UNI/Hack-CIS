@@ -49,7 +49,7 @@ export default function Mentorias() {
 
   return (
     <div className={s.col}>
-      <p className={s.intro}>Sesiones de 15 a 20 minutos. Reserven <b>una por equipo con cada mentor</b>, para que alcance para todos.</p>
+      <p className={s.intro}>Sesiones de 15 a 30 minutos, según cada mentor. Reserven <b>una por equipo con cada mentor</b>, para que alcance para todos.</p>
       {!datos.abierto ? <p className={s.aviso}>Las reservas cerraron el miércoles 2 a las 12:00 m.</p>
         : !datos.puede_agendar && datos.mentores.length > 0 && (
           <div className={s.aviso}>
