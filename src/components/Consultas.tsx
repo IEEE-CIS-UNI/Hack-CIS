@@ -17,7 +17,7 @@ type Datos = { rol: "organizacion" | "responsable" | "lider" | "integrante" | "s
 const ERRORES: Record<string, string> = {
   solo_lider: "Solo la persona líder del equipo puede abrir una consulta.", sin_track: "Primero elijan su track.", sin_equipo: "Primero necesitas un equipo.",
   titulo_invalido: "El título debe tener entre 4 y 120 caracteres.", texto_invalido: "El mensaje está muy corto o pasa de 2000 caracteres.",
-  demasiadas: "Llegaron al límite. Marquen como resueltas las consultas que ya no necesiten.", no_existe: "Esa consulta ya se marcó como resuelta.",
+  demasiadas: "Llegaron al límite por ahora. Pueden seguir la conversación en una consulta abierta; las consultas nuevas son 5 por día.",no_existe: "Esa consulta ya se marcó como resuelta.",
 };
 const motivo = (m: string) => { const k = Object.keys(ERRORES).find((x) => m.includes(x)); return k ? ERRORES[k] : "No pudimos completar la acción. Inténtalo de nuevo."; };
 const hora = (t: string) => new Date(t).toLocaleString("es-PE", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Lima" });
@@ -124,7 +124,7 @@ export default function Consultas() {
 
       {datos.rol === "sin_equipo" && <div className="box"><p className="rg-help" style={{ marginTop: 0 }}>Las consultas son por equipo. Primero arma o únete a uno.</p><div className="rg-actions"><Link href="/equipos" className="more solid">Ir a equipos</Link></div></div>}
       {delEquipo && !datos.puede_crear && <div className="box"><p className="rg-help" style={{ marginTop: 0 }}>Para consultar a los responsables, su equipo necesita tener un track.</p><div className="rg-actions"><Link href="/equipos/mi-equipo" className="more solid">Ir a mi equipo</Link></div></div>}
-      {delEquipo && datos.puede_crear && <p className="rg-help">Consultas de <b>{datos.equipo}</b>. Cualquier integrante puede preguntar. <b>Pónganse de acuerdo antes de enviar</b> y junten sus dudas, para que puedan resolvérselas todas.</p>}
+      {delEquipo && datos.puede_crear && <p className="rg-help">Consultas de <b>{datos.equipo}</b>. Cualquier integrante puede preguntar. <b>Pónganse de acuerdo antes de enviar</b> y junten sus dudas, para que puedan resolvérselas todas. Pueden abrir hasta 5 consultas por día y, mientras no esté resuelta, seguir la conversación en el mismo hilo.</p>}
 
       {datos.puede_crear && (
         <form className="box" onSubmit={(e) => { e.preventDefault(); accion("crear", "consulta_crear", { p_titulo: titulo, p_texto: texto }, () => { setTitulo(""); setTexto(""); setMsg("Consulta enviada. La respuesta aparecerá aquí."); }); }}>
