@@ -28,7 +28,8 @@
 .nombre { margin-top: 8px; font: 700 clamp(2.5rem, 11vw, 3.1rem)/.95 var(--display); text-transform: uppercase; color: #fff; overflow-wrap: anywhere; }
 .nombre em { display: block; font-style: normal; font-size: .68em; color: var(--lav); }
 .cargo { margin-top: 10px; font-size: .8rem; line-height: 1.4; color: var(--mist); }
-.enfoque { margin-top: 12px; padding: 6px 12px; border: 1px solid var(--violet); border-radius: 6px; font: 400 .52rem var(--tech); letter-spacing: .18em; text-transform: uppercase; color: #fff; background: rgba(122, 44, 245, .2); }
+.enfoque { max-width: 100%; margin-top: 12px; padding: 7px 12px; border: 1px solid var(--violet); border-radius: 6px; font: 600 .74rem/1.4 var(--body); text-wrap: balance; color: #fff; background: rgba(122, 44, 245, .2); }
+.pronto { display: inline-flex; min-height: 44px; align-items: center; font: 400 .72rem var(--tech); letter-spacing: .4em; text-transform: uppercase; color: var(--lav); }
 .dorso { display: flex; flex-direction: column; gap: 14px; padding: 26px 22px 20px; transform: rotateY(180deg); }
 .titulo { margin: 0; font: 700 1.65rem/1.08 var(--display); text-transform: uppercase; color: #fff; }
 .bio { margin: 0; font-size: .87rem; line-height: 1.55; color: var(--mist); }
@@ -36,6 +37,8 @@
 .horario > div { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(182, 156, 255, .25); }
 .horario dt { font: 700 1.05rem/1.4 var(--display); text-transform: uppercase; color: var(--lav); }
 .horario dd { margin: 0; display: flex; flex-direction: column; font-size: .83rem; line-height: 1.7; color: #fff; font-variant-numeric: tabular-nums; }
+.horario dt:empty { display: none; }
+.horario dt:empty + dd { grid-column: 1 / -1; }
 .minutos { margin: 0; font-size: .78rem; color: var(--lav); }
 .pie { display: flex; gap: 12px; align-items: center; justify-content: center; }
 .pie :global(.more) { margin: 0; }

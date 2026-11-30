@@ -17,7 +17,7 @@ const ENFOQUES = {
 type Enfoque = keyof typeof ENFOQUES;
 type Mentor = {
   nombre: string; cargo: string | null; enfoque: Enfoque; titulo: string; bio: string | null; horario: string | null;
-  minutos: number | null; linkedin: string | null; foto: string | null; enlace: string | null;
+  minutos: number | null; linkedin: string | null; foto: string | null; enlace: string | null; pronto?: boolean;
 };
 type Datos = { puede_agendar: boolean; con_sesion: boolean; abierto: boolean; mentores: Mentor[] };
 
@@ -52,7 +52,7 @@ function Card({ m }: { m: Mentor }) {
             <span className={s.rol}>Mentor</span>
             <span className={s.nombre}>{nombre}<em>{resto.join(" ")}</em></span>
             {m.cargo && <span className={s.cargo}>{m.cargo}</span>}
-            <span className={s.enfoque}>{ENFOQUES[m.enfoque][0]}</span>
+            <span className={s.enfoque}>{m.titulo}</span>
             <span className={s.toca}>Toca para ver más <i aria-hidden><ArrowRight size={14} /></i></span>
           </span>
         </button>
@@ -71,8 +71,8 @@ function Card({ m }: { m: Mentor }) {
         </div>
       </div>
       <div className={s.pie}>
-        {m.enlace
-          ? <a className="more solid" href={m.enlace} target="_blank" rel="noopener noreferrer">Agendar <ArrowUpRight aria-hidden size={15} /></a>
+        {m.pronto ? <span className={s.pronto}>Pronto</span> : m.enlace
+          ?<a className="more solid" href={m.enlace} target="_blank" rel="noopener noreferrer">Agendar <ArrowUpRight aria-hidden size={15} /></a>
           : <button type="button" className="more" onClick={() => setVuelta((v) => !v)}>{vuelta ? "Volver" : "Ver horarios"}</button>}
         {m.linkedin && <a className={s.linkedin} href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn de ${m.nombre}`}><IconoLinkedin /></a>}
       </div>
