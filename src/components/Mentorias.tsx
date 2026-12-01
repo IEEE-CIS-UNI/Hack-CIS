@@ -21,6 +21,27 @@ type Mentor = {
 };
 type Datos = { puede_agendar: boolean; con_sesion: boolean; abierto: boolean; mentores: Mentor[] };
 
+/**
+ * Mentores escritos aquí en vez de en la tabla `mentores`. Se suman a los de la base (si alguno se carga luego allí con
+ * el mismo nombre, manda el de la base) y el enlace para agendar sigue la misma regla: solo se muestra a quien puede
+ * agendar y mientras las reservas están abiertas. Ojo: al estar en el código, el enlace viaja en el JS de la página.
+ */
+const L_V = (h: string) => ["Lun", "Mar", "Mié", "Jue", "Vie"].map((d) => `${d} ${h}`).join(" · ");
+const MENTORES_FIJOS: Mentor[] = [
+  {
+    nombre: "Anthony Cueva", cargo: "Founder in Stealth", enfoque: "tecnica", titulo: "Technical & Pitch advice",
+    bio: "Construye herramientas de IA que ayudan a equipos de construcción a detectar sobrecostos a tiempo. Ingeniero civil que pasó al software. Corre maratones, ama los libros de Asimov y disfruta hablar de startups.",
+    horario: L_V("10:00 a. m.–7:00 p. m."), minutos: 15, linkedin: "https://www.linkedin.com/in/cuevaio/", foto: null,
+    enlace: "https://cal.com/cuevaio/15min",
+  },
+  {
+    nombre: "Javier Blanco", cargo: "Cloud DevOps Engineer · Manantial Tecnológico", enfoque: "pitch",
+    titulo: "Presenta tu idea sin morir en el intento", bio: null, horario: null, minutos: null,
+    linkedin: "https://pe.linkedin.com/in/javier-esmith-blanco-chuquizuta", foto: null,
+    enlace: "https://calendar.app.google/PhsnaxXScajbJ17m6",
+  },
+];
+
 const iniciales = (n: string) => n.split(/\s+/).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
 
 /** «Lun 7:00–8:30 a. m. y 10:15 p. m. · Mar …» → un día por fila, con sus bloques. */
@@ -101,14 +122,17 @@ export default function Mentorias() {
   if (error && !datos) return <div className="box" style={{ marginTop: 26 }}><p className="rg-msg err">No pudimos cargar las mentorías.</p><div className="rg-actions"><button type="button" className="more solid" onClick={cargar}>Reintentar</button></div></div>;
   if (!datos) return <p className="rg-help" style={{ display: "flex", gap: 10, alignItems: "center", marginTop: 24 }}><Loader2 className="size-5 animate-spin" aria-hidden /> Cargando…</p>;
 
-  const usados = (Object.keys(ENFOQUES) as Enfoque[]).filter((e) => datos.mentores.some((m) => m.enfoque === e));
-  const visibles = datos.mentores.filter((m) => !filtro || m.enfoque === filtro);
+  const fijos = MENTORES_FIJOS.filter((f) => !datos.mentores.some((m) => m.nombre === f.nombre))
+    .map((f) => ({ ...f, enlace: datos.puede_agendar && datos.abierto ? f.enlace : null }));
+  const mentores = [...datos.mentores, ...fijos];
+  const usados = (Object.keys(ENFOQUES) as Enfoque[]).filter((e) => mentores.some((m) => m.enfoque === e));
+  const visibles = mentores.filter((m) => !filtro || m.enfoque === filtro);
 
   return (
     <div className={s.col}>
       <p className={s.intro}>Sesiones de 15 a 30 minutos, según cada mentor. Reserven <b>una por equipo con cada mentor</b>, para que alcance para todos.</p>
       {!datos.abierto ? <p className={s.aviso}>Las reservas cerraron el miércoles 2 a las 12:00 m.</p>
-        : !datos.puede_agendar && datos.mentores.length > 0 && (
+        : !datos.puede_agendar && mentores.length > 0 && (
           <div className={s.aviso}>
             <p>{datos.con_sesion ? "Para agendar necesitas una inscripción con cupo en la hackathon." : "Inicia sesión con tu cuenta para ver los botones de reserva."}</p>
             {!datos.con_sesion && <Link href="/mi-inscripcion" className="more solid"><LogIn aria-hidden size={14} /> Iniciar sesión</Link>}
@@ -120,7 +144,7 @@ export default function Mentorias() {
           {usados.map((e) => <button key={e} type="button" aria-pressed={filtro === e} onClick={() => setFiltro(e)}>{ENFOQUES[e][0]}</button>)}
         </div>
       )}
-      {datos.mentores.length === 0 ? <p className={s.vacio}>Muy pronto publicamos aquí a las mentoras y los mentores.</p> : (
+      {mentores.length === 0 ? <p className={s.vacio}>Muy pronto publicamos aquí a las mentoras y los mentores.</p> : (
         <div className={s.rejilla}>
           {visibles.map((m) => <Card key={m.nombre} m={m} />)}
         </div>
