@@ -34,6 +34,7 @@ export default function MiEquipo() {
   const [pistas, setPistas] = useState<Pista[]>([]);
   const [cupos, setCupos] = useState<{ slug: string; tope: number | null; ocupados: number }[]>([]);
   const [aviso, setAviso] = useState<Aviso>(null);
+  const [avisoDe, setAvisoDe] = useState<string | null>(null);
   const [ocupado, setOcupado] = useState<string | null>(null);
   const [ahora, setAhora] = useState<number>(0);
   const router = useRouter();
@@ -98,7 +99,7 @@ export default function MiEquipo() {
   }, [hayAbierta]);
 
   async function accion(clave: string, fn: () => Promise<Res>, exito?: string) {
-    setOcupado(clave); setAviso(null);
+    setOcupado(clave); setAviso(null); setAvisoDe(clave);
     const r = await fn();
     setOcupado(null);
     if (!r.ok) { setAviso({ tipo: "error", texto: r.motivo ?? "No pudimos completar la acción." }); await cargar(); return false; }   // lo que se ve pudo quedar viejo
@@ -163,7 +164,7 @@ export default function MiEquipo() {
         )}
       </div>
 
-      {aviso && <p className={`rg-msg ${aviso.tipo === "ok" ? "ok" : "err"}`}>{aviso.texto}</p>}
+      {aviso && avisoDe !== "entregar" && <p className={`rg-msg ${aviso.tipo === "ok" ? "ok" : "err"}`}>{aviso.texto}</p>}
 
       <div>
         <p className="box-h" style={{ marginBottom: 0 }}>Integrantes y contacto</p>
@@ -233,7 +234,7 @@ export default function MiEquipo() {
             </>
           )}
           <div className={s.campo}><label htmlFor="e-idea">La idea en pocas líneas</label><textarea id="e-idea" className="rg-input" rows={4} maxLength={1500} value={idea} onChange={(ev) => setIdea(ev.target.value)} placeholder="¿Qué problema resuelven y cómo?" /><small>{idea.length}/1500</small></div>
-          {ahora <= Date.parse(ENTREGA_CIERRA) ? <div className="rg-actions"><Boton solido ocupado={ocupado === "entregar"} alClick={() => accion("entregar", () => llamar("equipo_entregar", { p_repo: repo, p_slides: slides, p_idea: idea, p_video: video, p_demo: demo, p_demo_usuario: demo.trim() && pideUsuario ? demoUsuario : "", p_demo_clave: demo.trim() && pideUsuario ? demoClave : "" }), "Entregables guardados.")}>Guardar entregables</Boton></div> : <p className={s.sub}><b style={{ color: "#fff" }}>La entrega ya cerró.</b></p>}
+          {ahora <= Date.parse(ENTREGA_CIERRA) ? <div className="rg-actions"><Boton solido ocupado={ocupado === "entregar"} alClick={() => accion("entregar", () => llamar("equipo_entregar", { p_repo: repo, p_slides: slides, p_idea: idea, p_video: video, p_demo: demo, p_demo_usuario: demo.trim() && pideUsuario ? demoUsuario : "", p_demo_clave: demo.trim() && pideUsuario ? demoClave : "" }), "Entregables guardados. Ya quedaron registrados; pueden cambiarlos hasta las 4:00 p. m.")}>Guardar entregables</Boton>{aviso && avisoDe === "entregar" && <p className={`rg-msg ${aviso.tipo === "ok" ? "ok" : "err"}`} role="status">{aviso.texto}</p>}</div> : <p className={s.sub}><b style={{ color: "#fff" }}>La entrega ya cerró.</b></p>}
         </div>
       )}
 
