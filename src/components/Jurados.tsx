@@ -7,6 +7,7 @@ import s from "./Jurados.module.css";
 function Tarjeta({ j }: { j: Jurado }) {
   return (
     <article className={s.card}>
+      {j.linkedin && <a className={s.enlace} href={j.linkedin} target="_blank" rel="noopener" aria-label={`LinkedIn de ${j.nombre}`} />}
       <div className={s.figura}>
         {j.foto ? <img src={j.foto} alt={`Foto de ${j.nombre}`} loading="lazy" /> : <div className={s.ini} aria-hidden>{iniciales(j.nombre)}</div>}
       </div>
@@ -14,6 +15,7 @@ function Tarjeta({ j }: { j: Jurado }) {
         {j.track && <span className={s.tag}>Jurado · {j.track}</span>}
         <h4 className={s.nombre}>{j.nombre}</h4>
         <p className={s.cargo}>{j.cargo} <b>· {j.empresa}</b></p>
+        {j.linkedin && <span className={s.li} aria-hidden>LinkedIn ↗</span>}
         {j.logo && <img className={s.logo} src={j.logo} alt={j.empresa} loading="lazy" style={j.logoAlto ? { height: j.logoAlto * 0.75 } : undefined} />}
       </div>
     </article>
