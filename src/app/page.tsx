@@ -8,7 +8,7 @@ import Feria from "@/components/Feria";
 import Fifth from "@/components/Fifth";
 import Footer from "@/components/Footer";
 import GranFinal from "@/components/GranFinal";
-import AvisoEquipos, { AvisoTrackDorado } from "@/components/Nuevo";
+import { AvisoGranFinal } from "@/components/Nuevo";
 import Hero from "@/components/Hero";
 import Mission from "@/components/Mission";
 import Nav from "@/components/Nav";
@@ -29,8 +29,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <AvisoTrackDorado />
-        <AvisoEquipos />
+        <AvisoGranFinal />
         <Mission />
         <Bootcamp />
         <Tracks />

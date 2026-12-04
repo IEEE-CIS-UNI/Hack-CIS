@@ -69,3 +69,31 @@ export default function AvisoEquipos({ enlace = true }: { enlace?: boolean }) {
     </section>
   );
 }
+
+/** La víspera y el día de la Gran Final: lo que cada equipo tiene que saber para llegar. */
+export function AvisoGranFinal() {
+  return (
+    <section className="aviso-nuevo" aria-label="Atención: la Gran Final es este sábado">
+      <div className="wrap">
+        <div className="aviso-caja">
+          <Cinta atencion>Atención</Cinta>
+          <p className="aviso-t">¡La Gran Final es <span className="lav">este sábado 5</span>!</p>
+          <p className="aviso-p">
+            <b>Auditorio UNI</b>, desde las <b>8:00 a. m.</b> Los <b>15 finalistas</b> se anuncian en la <b>inauguración, a las 9:30 a. m.</b>, así
+            que <b>todos los equipos vengan preparados</b>: hasta <b>4 minutos de pitch</b> y 2 de preguntas.
+          </p>
+          <p className="aviso-p">
+            <b>Asistencia:</b> equipos de 4, mínimo 2 en la sala; de 2 o 3, mínimo 1. Provincia o extranjero, mínimo 1.
+          </p>
+          <p className="aviso-p">
+            Habrá <b>feria de stands, networking y sorteos</b>. En la premiación, <b>solo gana quien está en la sala</b>.
+          </p>
+          <p className="aviso-links">
+            <Link href="/#granfinal" className="aviso-l">Ver la agenda <ArrowRight aria-hidden size={13} /></Link>
+            <Link href="/#jurado" className="aviso-l">Conoce al jurado <ArrowRight aria-hidden size={13} /></Link>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
