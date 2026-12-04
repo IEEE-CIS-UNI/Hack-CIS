@@ -18,7 +18,7 @@ const PUNTOS = [
   },
 ];
 
-/** La feria de stands de la Gran Final (sábado 5 de diciembre, Auditorio FIIS, UNI). */
+/** La feria de stands de la Gran Final (sábado 5 de diciembre, Auditorio FIEE-UNI (Q1-212)). */
 export default function Feria() {
   return (
     <section id="feria" className="pad">
@@ -30,7 +30,7 @@ export default function Feria() {
           <span className="lav">stands</span>
         </h2>
         <p className="lead">
-          El día de la Gran Final, afuera del auditorio, se arma una feria con las empresas aliadas: el espacio para
+          El día de la Gran Final, afuera del auditorio, en el 2.º piso techado de la FIEE, se arma una feria con las empresas aliadas: el espacio para
           conocerlas de cerca, conversar y llevarte contactos para tu carrera. Está abierta a todas las personas que asistan.
         </p>
 
@@ -45,7 +45,7 @@ export default function Feria() {
         </div>
 
         <p className="pr-nota">
-          Sábado 5 de diciembre · Auditorio FIIS, UNI. Recibes tu <b>pasaporte de stands</b> al registrarte, desde las 9:00 a. m.
+          Sábado 5 de diciembre · Auditorio FIEE-UNI (Q1-212). Recibes tu <b>pasaporte de stands</b> al registrarte, desde las 9:00 a. m.
         </p>
       </div>
     </section>

@@ -7,7 +7,7 @@ const MESSAGES = [
   "¡La era agéntica ya despegó!",
   "Cuatro humanos, un agente. Así se construye en la era agéntica.",
   "¡Ahora todos los equipos construyen! 100 horas desde el 28/11.",
-  "Gran Final: sábado 5 de diciembre en la FIIS, UNI.",
+  "Gran Final: sábado 5 de diciembre en la FIEE, UNI.",
 ];
 
 export default function Hero() {

@@ -33,7 +33,7 @@ const STEPS = [
   },
   {
     title: "Gran Final",
-    when: "Sáb 5 dic · todo el día · Auditorio FIIS",
+    when: "Sáb 5 dic · todo el día · Auditorio FIEE-UNI",
     text: "Pitch y demo frente al jurado. Un ganador por Track.",
     count: "3",
     unit: "ganadores",

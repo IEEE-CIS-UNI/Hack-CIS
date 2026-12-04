@@ -79,7 +79,7 @@ export function AvisoGranFinal() {
           <Cinta atencion>Atención</Cinta>
           <p className="aviso-t">¡La Gran Final es <span className="lav">este sábado 5</span>!</p>
           <p className="aviso-p">
-            <b>Auditorio UNI</b>, desde las <b>8:00 a. m.</b> Los <b>15 finalistas</b> se anuncian en la <b>inauguración, a las 9:30 a. m.</b>, así
+            <b>Auditorio FIEE-UNI (Q1-212, 2.º piso)</b>, desde las <b>8:00 a. m.</b> Los <b>15 finalistas</b> se anuncian en la <b>inauguración, a las 9:30 a. m.</b>, así
             que <b>todos los equipos vengan preparados</b>: hasta <b>4 minutos de pitch</b> y 2 de preguntas.
           </p>
           <p className="aviso-p">

@@ -155,7 +155,7 @@ export default function BasesPage() {
                 <B>Finalistas</B> — se anuncian <B>el mismo sábado 5, temprano, en la Gran Final</B>: <B>15 equipos, 5 por track</B>. Quienes hacen pitch se conocen recién en la Gran Final, así que <B>todos los equipos deben llegar preparados</B>.
               </li>
               <li>
-                <B>Gran Final</B> — presencial, sábado 5 de diciembre, en el Auditorio de la FIIS de la UNI, durante
+                <B>Gran Final</B> — presencial, sábado 5 de diciembre, en el Auditorio de la FIEE de la UNI (Q1-212), durante
                 todo el día. Habrá feria de stands, y los mini-retos y premios son para{" "}
                 <B>todas las personas que asistan</B>, no solo para quienes participan en la hackathon.
               </li>

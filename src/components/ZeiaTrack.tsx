@@ -108,7 +108,7 @@ export default function ZeiaTrack({ slug }: { slug: string }) {
               <div className={s.paso}><b>Del sábado 28 a las 00:00 al miércoles 2 a las 4:00 p. m.</b> construyen y entregan su proyecto. Los 5 finalistas del track se anuncian el sábado 5.</div>
             </div>
             <p className={s.nota}>
-              El ganador del track se anuncia en la Gran Final del sábado 5 de diciembre, en el Auditorio de la FIIS de la UNI.
+              El ganador del track se anuncia en la Gran Final del sábado 5 de diciembre, en el Auditorio de la FIEE de la UNI (Q1-212).
             </p>
           </div>
         </section>

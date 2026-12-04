@@ -28,21 +28,21 @@ export default function GranFinal() {
             tres <span className="lav">ganadores</span>
           </h2>
           <p className="lead">
-            Sábado 5 de diciembre, todo el día, en el Auditorio de la FIIS de la UNI. Habrá feria de stands, los 15 finalistas
+            Sábado 5 de diciembre, todo el día, en el Auditorio de la FIEE de la UNI (Q1-212). Habrá feria de stands, los 15 finalistas
             (5 por track) hacen pitch y demo, y hay mini-retos con premios para <b>todas las personas que asistan</b>, no solo
             para quienes participan en la hackathon.
           </p>
 
           <div className="gf-map">
             <iframe
-              title="Mapa: FIIS UNI, Lima"
-              src="https://www.google.com/maps?q=FIIS+UNI+Lima&output=embed"
+              title="Mapa: FIEE UNI, Lima"
+              src="https://www.google.com/maps?q=Facultad+de+Ingenieria+Electrica+y+Electronica+UNI+Lima&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
             <a
-              href="https://www.google.com/maps/search/?api=1&query=FIIS+UNI+Lima"
+              href="https://www.google.com/maps/search/?api=1&query=Facultad+de+Ingenieria+Electrica+y+Electronica+UNI+Lima"
               target="_blank"
               rel="noopener noreferrer"
               className="gf-route"

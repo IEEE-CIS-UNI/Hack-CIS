@@ -140,7 +140,7 @@ export default function MillenniumTrack({ slug }: { slug: string }) {
               <div className={s.paso}><b>Del sábado 28 a las 00:00 al miércoles 2 a las 4:00 p. m.</b> construyen y entregan su proyecto. Fintech acepta hasta <b>la mitad de los equipos habilitados, máximo 40</b> (los primeros en elegirlo) y <b>todos construyen</b>.</div>
             </div>
             <p className={s.nota}>
-              En la Gran Final del sábado 5 de diciembre, en el Auditorio de la FIIS de la UNI, se anuncian los 5 equipos de Fintech que hacen pitch y, al final, el ganador del track.
+              En la Gran Final del sábado 5 de diciembre, en el Auditorio de la FIEE de la UNI (Q1-212), se anuncian los 5 equipos de Fintech que hacen pitch y, al final, el ganador del track.
             </p>
           </div>
         </section>

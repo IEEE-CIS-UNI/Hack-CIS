@@ -64,7 +64,7 @@ export default function AnuncioModal() {
   const filas: [string, string, string, string][] = [
     ["Sáb", "28", "La construcción ya empezó", "Entrega: mié 2 dic, 4:00 p. m."],
     ["Dom", "29", modo === "completo" ? "Equipos hasta las 11:00 a. m." : "Elijan su track", "Track hasta las 12:00 m. Sin track no se participa."],
-    ["Sáb", "5", "Gran Final en la FIIS · UNI", "Ahí se anuncian los finalistas que pitchean"],
+    ["Sáb", "5", "Gran Final en la FIEE · UNI", "Ahí se anuncian los finalistas que pitchean"],
   ];
 
   return (
