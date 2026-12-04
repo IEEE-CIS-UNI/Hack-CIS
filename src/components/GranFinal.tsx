@@ -7,14 +7,14 @@ const AGENDA: { hora: string; actividad: string; nota?: string; tipo: Tipo }[] =
   { hora: "9:50 – 10:40", actividad: "Track Energía", nota: "Video del reto + 5 pitches", tipo: "pitch" },
   { hora: "10:40 – 10:55", actividad: "Dinámica", nota: "Premios de los mini-retos · el jurado de Energía delibera", tipo: "dinamica" },
   { hora: "10:55 – 11:45", actividad: "Track Educación", nota: "Video del reto + 5 pitches", tipo: "pitch" },
-  { hora: "11:45 – 11:55", actividad: "Pausa activa", nota: "El jurado de Educación delibera", tipo: "pausa" },
-  { hora: "11:55 – 12:45", actividad: "Track Fintech (dorado)", nota: "Video del reto + 5 pitches", tipo: "pitch" },
-  { hora: "12:45 – 1:45", actividad: "Almuerzo libre", nota: "Fuera del campus o en los comedores de la UNI · no se ofrece almuerzo", tipo: "pausa" },
-  { hora: "1:45 – 2:30", actividad: "Feria de stands y networking", nota: "Último plazo del pasaporte", tipo: "pausa" },
-  { hora: "2:30 – 2:45", actividad: "Dinámica final", nota: "Premios de los mini-retos", tipo: "dinamica" },
-  { hora: "2:45 – 3:30", actividad: "Premiación", nota: "Ganadores por track, becas de los partners, mención a sponsors generales y sorteo final · solo gana quien está en la sala", tipo: "normal" },
-  { hora: "3:30 – 3:45", actividad: "Cierre y foto grupal", tipo: "normal" },
-  { hora: "3:45 – 4:15", actividad: "Coffee break", nota: "Para celebrar y hacer networking con ganadores, jurados y sponsors", tipo: "pausa" },
+  { hora: "11:45 – 12:15", actividad: "Pausa en la feria de stands", nota: "Networking · el jurado de Educación delibera", tipo: "pausa" },
+  { hora: "12:15 – 1:05", actividad: "Track Fintech (dorado)", nota: "Video del reto + 5 pitches", tipo: "pitch" },
+  { hora: "1:05 – 2:05", actividad: "Almuerzo libre", nota: "Fuera del campus o en los comedores de la UNI · no se ofrece almuerzo", tipo: "pausa" },
+  { hora: "2:05 – 2:45", actividad: "Feria de stands y networking", nota: "Último plazo del pasaporte", tipo: "pausa" },
+  { hora: "2:45 – 3:00", actividad: "Dinámica final", nota: "Premios de los mini-retos", tipo: "dinamica" },
+  { hora: "3:00 – 3:45", actividad: "Premiación", nota: "Ganadores por track, becas de los partners, mención a sponsors generales y sorteo final · solo gana quien está en la sala", tipo: "normal" },
+  { hora: "3:45 – 4:05", actividad: "Cierre y foto grupal", tipo: "normal" },
+  { hora: "4:05 – 4:35", actividad: "Coffee break", nota: "Para celebrar y hacer networking con ganadores, jurados y sponsors", tipo: "pausa" },
 ];
 
 export default function GranFinal() {
