@@ -1,0 +1,35 @@
+/* El jurado: siluetas recortadas paradas sobre la escena, con un halo violeta detrás y el nombre debajo. */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 30px); text-align: center; }
+@media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; } .grid > :last-child:nth-child(odd) { grid-column: 1 / -1; width: 50%; justify-self: center; } }
+.fila { margin-top: clamp(34px, 5vw, 60px); }
+.fila > h3 { font-family: var(--tech); font-size: .62rem; letter-spacing: .32em; text-transform: uppercase; color: var(--lav); margin: 0 0 6px; display: flex; align-items: center; gap: 14px; text-align: left; }
+.fila > h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(182,156,255,.45), transparent); }
+
+.card { position: relative; }
+.figura { position: relative; aspect-ratio: 4 / 5; isolation: isolate; }
+/* halo y piso de luz detrás de la persona */
+.figura::before { content: ""; position: absolute; z-index: -1; left: 8%; right: 8%; top: 14%; bottom: 0; border-radius: 50% 50% 0 0;
+  background: radial-gradient(ellipse 60% 55% at 50% 42%, rgba(122,44,245,.55), rgba(77,23,194,.18) 55%, transparent 72%); filter: blur(6px); transition: transform .6s, opacity .6s; }
+/* la persona se funde hacia abajo (sin corte recto de la foto) */
+.figura img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; transition: transform .6s; transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 94%); mask-image: linear-gradient(180deg, #000 58%, transparent 94%);
+  filter: drop-shadow(0 0 1px rgba(182,156,255,.5)) drop-shadow(0 -2px 16px rgba(122,44,245,.35)); }
+.card:hover .figura img { transform: scale(1.04); }
+.card:hover .figura::before { transform: scale(1.08); }
+.ini { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--block); font-size: clamp(4rem, 10vw, 7rem); color: transparent; -webkit-text-stroke: 2px rgba(182,156,255,.55); }
+
+.info { position: relative; margin-top: -12%; z-index: 2; }
+.tag { display: inline-block; font-family: var(--tech); font-size: .52rem; letter-spacing: .24em; text-transform: uppercase; color: var(--lav); margin-bottom: 8px; }
+.nombre { font-family: var(--display); font-weight: 700; text-transform: uppercase; color: #fff; font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: .95; margin: 0; }
+.cargo { margin: 6px 0 0; color: var(--mist); font-size: .92rem; }
+.cargo b { color: var(--lav); font-weight: 600; }
+.info img.logo { height: 22px; width: auto; max-width: 130px; object-fit: contain; filter: brightness(0) invert(1); opacity: .85; margin: 12px auto 0; display: block; }
+@media (max-width: 760px) { .cargo { font-size: .8rem; } .tag { font-size: .46rem; letter-spacing: .16em; } }
+
+.oculto .figura { border: 1px dashed rgba(182,156,255,.3); display: grid; place-items: center; }
+.oculto span { font-family: var(--block); font-size: 5rem; color: transparent; -webkit-text-stroke: 2px rgba(182,156,255,.35); }
+
+.mas { display: inline-flex; align-items: center; gap: 10px; margin-top: 42px; font-family: var(--tech); font-size: .66rem; letter-spacing: .24em; text-transform: uppercase; color: #fff; border-bottom: 1px solid var(--lav); padding-bottom: 6px; }
+.mas:hover { color: var(--lav); }
+.rol { color: var(--mist); max-width: 62ch; margin: 0 0 10px; text-align: left; }
+.rol b { color: #fff; }

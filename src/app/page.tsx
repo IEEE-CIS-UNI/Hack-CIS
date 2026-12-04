@@ -2,7 +2,7 @@ import AnuncioModal from "@/components/AnuncioModal";
 import Bootcamp from "@/components/Bootcamp";
 import Closing from "@/components/Closing";
 import Community from "@/components/Community";
-import DarkRoom from "@/components/DarkRoom";
+import Jurados from "@/components/Jurados";
 import Faq from "@/components/Faq";
 import Feria from "@/components/Feria";
 import Fifth from "@/components/Fifth";
@@ -38,7 +38,7 @@ export default function Home() {
         <GranFinal />
         <Feria />
         <Premios />
-        <DarkRoom />
+        <Jurados />
         <Sponsors />
         <Community />
         <Faq />

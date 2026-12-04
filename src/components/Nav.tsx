@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/#granfinal", label: "Gran Final" },
   { href: "/#feria", label: "La feria" },
   { href: "/#premios", label: "Premios" },
+  { href: "/jurados", label: "Jurado" },
   { href: "/#sponsors", label: "Sponsors" },
   { href: "/#comunidad", label: "Comunidad" },
   { href: "/#faq", label: "FAQ" },
