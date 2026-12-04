@@ -53,7 +53,7 @@ export default function Jurados() {
       <div className="letterbox b" aria-hidden />
       <div className="wrap" style={{ paddingTop: 34, paddingBottom: 30 }}>
         <p className="kick">Se encienden las luces · HACK[CIS] UNI 2026 presenta</p>
-        <h2 className="bk soon">El jurado</h2>
+        <h2 className="bk soon" style={{ wordSpacing: "-.5em" }}>El jurado</h2>
         <p className="film-note">Quienes deciden qué equipos se llevan los premios de The Agentic Era.</p>
         <JuradoFilas />
         <Link href="/jurados" className={s.mas}>Conoce al jurado <ArrowRight aria-hidden size={14} /></Link>
