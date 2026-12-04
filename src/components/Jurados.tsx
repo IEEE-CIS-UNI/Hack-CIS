@@ -32,12 +32,12 @@ export function JuradoFilas({ conRol = false }: { conRol?: boolean }) {
     <>
       <div className={s.fila}>
         <h3>Jurado de los tracks</h3>
-        {conRol && <p className={s.rol}>Uno por empresa sponsor. Revisó los proyectos entregados en su track y <b>eligió a los 5 finalistas</b> que llegan a la Gran Final.</p>}
+        {conRol && <p className={s.rol}>Uno por empresa sponsor. Su equipo eligió a los <b>5 finalistas</b> de cada track y, en la Gran Final, ellos <b>definen al ganador</b> de su track.</p>}
         <div className={s.grid}>{JURADO_TRACKS.map((j) => <Tarjeta key={j.nombre} j={j} />)}</div>
       </div>
       <div className={s.fila}>
         <h3>Jurado general · Gran Final</h3>
-        {conRol && <p className={s.rol}>Evalúa en vivo los pitches y demos de los <b>15 finalistas</b> el sábado 5 de diciembre en el Auditorio UNI.</p>}
+        {conRol && <p className={s.rol}>Acompaña al jurado de cada track en la evaluación de los pitches de los <b>15 finalistas</b>, el sábado 5 de diciembre en el Auditorio UNI.</p>}
         <div className={s.grid}>
           {JURADO_GENERAL.map((j) => <Tarjeta key={j.nombre} j={j} />)}
           {Array.from({ length: GENERAL_POR_REVELAR }, (_, i) => <PorRevelar key={i} />)}
