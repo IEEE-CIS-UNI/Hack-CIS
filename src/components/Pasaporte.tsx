@@ -22,7 +22,7 @@ const leer = () => { try { return localStorage.getItem(CLAVE); } catch { return 
 const guardar = (t: string | null) => { try { if (t) localStorage.setItem(CLAVE, t); else localStorage.removeItem(CLAVE); } catch { /* sin almacenamiento */ } };
 const ERRORES: Record<string, string> = {
   correo_invalido: "Revisa tu correo: parece que le falta algo.",
-  nombre_invalido: "Escribe tu nombre (mínimo 2 letras).",
+  nombre_invalido: "Escribe tu primer nombre y tu primer apellido, solo con letras (ej.: Ana Quispe).",
   codigo_invalido: "Ese QR no es de un stand de la Gran Final.",
   stand_inactivo: "Ese stand todavía no está sellando. Vuelve en un rato.",
   sin_pasaporte: "No encontramos tu pasaporte. Créalo de nuevo con tu correo.",
@@ -136,7 +136,7 @@ export default function Pasaporte() {
         <form className={s.form} onSubmit={crear}>
           <p className={s.formTit}>{codigo ? "Emite tu pasaporte para recibir este sello" : "Emite tu pasaporte"}</p>
           <p className={s.formTxt}>Visita los stands, escanea su QR y junta todos los sellos: con el pasaporte completo entras al sorteo final. Solo gana quien está en la sala.</p>
-          <label><span>Nombre y apellido</span><input className="rg-input" value={nombre} onChange={(e) => setNombre(e.target.value)} autoComplete="name" required maxLength={80} /></label>
+          <label><span>Primer nombre y primer apellido</span><input className="rg-input" value={nombre} onChange={(e) => setNombre(e.target.value)} autoComplete="name" required maxLength={80} /></label>
           <label><span>Correo</span><input className="rg-input" type="email" value={correo} onChange={(e) => setCorreo(e.target.value)} autoComplete="email" inputMode="email" required maxLength={200} /></label>
           <button className="more solid" disabled={enviando}>{enviando ? <Loader2 className="spin" size={16} /> : null} Emitir mi pasaporte</button>
           <p className={s.nota}>¿Ya tenías uno en otro celular? Escribe el mismo correo y lo recuperas.</p>
