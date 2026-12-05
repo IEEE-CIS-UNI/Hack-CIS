@@ -8,6 +8,7 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import { Camera, Loader2 } from "lucide-react";
 import EscanerQR from "./EscanerQR";
 import { navegador } from "@/lib/supabase";
@@ -158,7 +159,7 @@ export default function Pasaporte() {
       <section className={`${s.hoja} ${s.datos}`}>
         <div className={s.cab}><span>PASAPORTE</span><span>HACK[CIS] UNI 2026</span></div>
         <div className={s.cuerpo}>
-          <div className={s.foto} aria-hidden>{datos.nombre.trim().charAt(0).toUpperCase()}</div>
+          <div className={s.foto} aria-hidden><Image src="/pasaporte-foto.webp" width={184} height={228} alt="" unoptimized /></div>
           <dl className={s.campos}>
             <div><dt>Tipo</dt><dd>P</dd></div>
             <div><dt>Nº de pasaporte</dt><dd>{num}</dd></div>

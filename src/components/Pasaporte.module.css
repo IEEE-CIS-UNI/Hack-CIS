@@ -75,3 +75,5 @@ button.hueco{background:none;font:inherit;cursor:pointer;width:100%}
 button.hueco:active{scale:.96}
 .icoCam{color:#7a2cf5}
 .escanear{justify-content:center;width:100%}
+.foto{overflow:hidden;padding:0}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
