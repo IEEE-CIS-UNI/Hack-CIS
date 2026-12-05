@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { GENERAL_POR_REVELAR, iniciales, JURADO_GENERAL, JURADO_TRACKS, type Jurado } from "@/lib/jurados";
+import { AVISO_GENERAL, GENERAL_POR_REVELAR, iniciales, JURADO_GENERAL, JURADO_TRACKS, type Jurado } from "@/lib/jurados";
 import s from "./Jurados.module.css";
 
 /* eslint-disable @next/next/no-img-element */
@@ -42,6 +42,7 @@ export function JuradoFilas({ conRol = false }: { conRol?: boolean }) {
           {JURADO_GENERAL.map((j) => <Tarjeta key={j.nombre} j={j} />)}
           {Array.from({ length: GENERAL_POR_REVELAR }, (_, i) => <PorRevelar key={i} />)}
         </div>
+        {AVISO_GENERAL && <p className={s.rol} style={{ marginTop: 14 }}>{AVISO_GENERAL}</p>}
       </div>
     </>
   );

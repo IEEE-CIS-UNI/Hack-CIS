@@ -14,10 +14,11 @@ export const JURADO_TRACKS: Jurado[] = [
 ];
 
 export const JURADO_GENERAL: Jurado[] = [
-  { nombre: "Aldo Díaz", linkedin: "https://www.linkedin.com/in/aldodiazs/", cargo: "Product Designer", empresa: "Yape", foto: "/fotos/jurados/silueta/aldo-diaz.webp" },
   { nombre: "José Guerra", linkedin: "https://www.linkedin.com/in/jose-carlos-guerra-martinez/", cargo: "Cloud Engineer", empresa: "AXMOS Technologies", foto: "/fotos/jurados/silueta/jose-guerra.webp" },
   { nombre: "Arturo Linares", linkedin: "https://www.linkedin.com/in/arturolinaresmartinez/", cargo: "CTO", empresa: "A4F", foto: "/fotos/jurados/silueta/arturo-linares.webp" },
 ];
+/** Aviso bajo el jurado general (vacío si no hay). */
+export const AVISO_GENERAL = "Por motivos de fuerza mayor, Aldo Díaz (Yape) no podrá acompañarnos en la Gran Final.";
 /** Lugares del jurado general que aún no se anuncian. */
 export const GENERAL_POR_REVELAR = 0;
 
