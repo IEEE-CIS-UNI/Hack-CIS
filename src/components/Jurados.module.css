@@ -38,3 +38,5 @@
 .enlace:focus-visible { outline: 2px solid var(--lav); outline-offset: 4px; }
 .li { display: inline-block; margin-top: 10px; font-family: var(--tech); font-size: .52rem; letter-spacing: .24em; text-transform: uppercase; color: var(--lav); border-bottom: 1px solid rgba(182,156,255,.4); padding-bottom: 3px; transition: color .3s, border-color .3s; }
 .card:hover .li { color: #fff; border-color: #fff; }
+.centrado { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 66%; margin-inline: auto; }
+@media (max-width: 760px) { .centrado { max-width: none; } }

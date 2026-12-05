@@ -38,11 +38,11 @@ export function JuradoFilas({ conRol = false }: { conRol?: boolean }) {
       <div className={s.fila}>
         <h3>Jurado general · Gran Final</h3>
         {conRol && <p className={s.rol}>Acompaña al jurado de cada track en la evaluación de los pitches de los <b>15 finalistas</b>, el sábado 5 de diciembre en el Auditorio FIEE-UNI.</p>}
-        <div className={s.grid}>
+        <div className={`${s.grid} ${s.centrado}`}>
           {JURADO_GENERAL.map((j) => <Tarjeta key={j.nombre} j={j} />)}
           {Array.from({ length: GENERAL_POR_REVELAR }, (_, i) => <PorRevelar key={i} />)}
         </div>
-        {AVISO_GENERAL && <p className={s.rol} style={{ marginTop: 14 }}>{AVISO_GENERAL}</p>}
+        {AVISO_GENERAL && <p className={s.rol} style={{ marginTop: 14, textAlign: "center", marginInline: "auto" }}>{AVISO_GENERAL}</p>}
       </div>
     </>
   );
