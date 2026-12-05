@@ -8,7 +8,8 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { Camera, Loader2 } from "lucide-react";
+import EscanerQR from "./EscanerQR";
 import { navegador } from "@/lib/supabase";
 import s from "./Pasaporte.module.css";
 
@@ -32,14 +33,15 @@ const TINTAS = ["#6d28d9", "#0f766e", "#b45309", "#be123c", "#1d4ed8", "#4d7c0f"
 const giro = (slug: string) => ((slug.split("").reduce((a, c) => a + c.charCodeAt(0), 0) % 23) - 11);
 const fecha = (iso: string) => new Date(iso).toLocaleString("es-PE", { timeZone: "America/Lima", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
-function Sello({ st, i, nuevo }: { st: Stand; i: number; nuevo: boolean }) {
+function Sello({ st, i, nuevo, onEscanear }: { st: Stand; i: number; nuevo: boolean; onEscanear: () => void }) {
   const tinta = TINTAS[i % TINTAS.length], id = `arco-${st.slug}`;
   if (!st.sellado) {
     return (
-      <div className={s.hueco}>
+      <button type="button" className={s.hueco} onClick={onEscanear}>
+        <Camera className={s.icoCam} size={20} aria-hidden />
         <span className={s.huecoNom}>{st.nombre}</span>
-        <span className={s.huecoTxt}>Escanea su QR</span>
-      </div>
+        <span className={s.huecoTxt}>Toca y escanea</span>
+      </button>
     );
   }
   return (
@@ -66,6 +68,7 @@ export default function Pasaporte() {
   const [nombre, setNombre] = useState("");
   const [correo, setCorreo] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const [escaner, setEscaner] = useState<string | null>(null);
 
   const sellar = useCallback(async (token: string, cod: string) => {
     const { data, error: e } = await navegador().rpc("pasaporte_sellar", { p_token: token, p_codigo: cod });
@@ -102,6 +105,12 @@ export default function Pasaporte() {
     if (codigo) { await sellar(d.token!, codigo); setCodigo(null); }
     setEnviando(false);
   };
+
+  const leido = useCallback(async (cod: string) => {
+    setEscaner(null); setError("");
+    const token = leer();
+    if (token) await sellar(token, cod); else setCodigo(cod);
+  }, [sellar]);
 
   if (cargando) return <div className={s.cargando}><Loader2 className="spin" /> Abriendo tu pasaporte…</div>;
 
@@ -143,6 +152,7 @@ export default function Pasaporte() {
 
   return (
     <div className={s.wrap}>
+      {escaner !== null && <EscanerQR titulo={escaner || "Escanear sello"} onCodigo={leido} onCerrar={() => setEscaner(null)} />}
       {aviso && <p className={s.toast} onAnimationEnd={() => setAviso("")}>{aviso}</p>}
       {/* página de datos */}
       <section className={`${s.hoja} ${s.datos}`}>
@@ -172,10 +182,11 @@ export default function Pasaporte() {
       {/* página de sellos */}
       <section className={`${s.hoja} ${s.visas}`}>
         <div className={s.cab}><span>SELLOS · STANDS</span><span>{hechos}/{total}</span></div>
-        <div className={s.grilla}>{datos.stands.map((st, i) => <Sello key={st.slug} st={st} i={i} nuevo={nuevo === st.slug} />)}</div>
+        <div className={s.grilla}>{datos.stands.map((st, i) => <Sello key={st.slug} st={st} i={i} nuevo={nuevo === st.slug} onEscanear={() => setEscaner(st.nombre)} />)}</div>
       </section>
       {error && <p className={s.error}>{error}</p>}
-      <p className={s.nota}>Para sellar, apunta la cámara de tu celular al QR de cada stand. Tu pasaporte queda guardado en este celular.</p>
+      {!datos.completo && <button type="button" className={`more solid ${s.escanear}`} onClick={() => setEscaner("")}><Camera size={18} /> Escanear sello</button>}
+      <p className={s.nota}>Toca un círculo o «Escanear sello» y apunta al QR del stand. También funciona con la cámara normal del celular. Tu pasaporte queda guardado aquí.</p>
     </div>
   );
 }
