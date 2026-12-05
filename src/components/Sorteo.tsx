@@ -219,6 +219,18 @@ export default function Sorteo() {
     await cargar();
   }
 
+  async function descargarCsv() {
+    const { data, error } = await navegador().rpc("sorteo_participantes_lista", { p_control: llave() });
+    if (error) { setMsg({ t: "err", x: motivo(error.message) }); return; }
+    const filas = data as { nombre: string; correo: string; celular: string | null; entro: string; ganador: number | null; premio: string | null }[];
+    const celda = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const csv = ["n,nombre,correo,celular,entro,ganador,premio", ...filas.map((f, i) => [i + 1, f.nombre, f.correo, f.celular, new Date(f.entro).toLocaleString("es-PE", { timeZone: "America/Lima" }), f.ganador ?? "", f.premio ?? ""].map(celda).join(","))].join(String.fromCharCode(13, 10));
+    const url = URL.createObjectURL(new Blob([String.fromCharCode(0xfeff) + csv], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a"); a.href = url; a.download = `sorteo-participantes-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}.csv`; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setMsg({ t: "ok", x: `Descargados ${filas.length} participantes.` });
+  }
+
   async function verContactos() {
     const { data, error } = await navegador().rpc("sorteo_ganadores_contacto", { p_control: llave() });
     if (error) setMsg({ t: "err", x: motivo(error.message) }); else setContactos(data as Contacto[]);
@@ -309,6 +321,7 @@ export default function Sorteo() {
           <div className="rg-actions">
             {!fin && <button type="button" className={`more${e.abierto ? "" : " solid"}`} style={{ marginTop: 0 }} onClick={() => abrir(!e.abierto)} disabled={girando || !e.control_ok}>{e.abierto ? "Cerrar registro" : "Abrir registro"}</button>}
             <button type="button" className="more" style={{ marginTop: 0 }} onClick={verContactos} disabled={!e.control_ok}>Ver contactos de ganadores</button>
+            <button type="button" className="more" style={{ marginTop: 0 }} onClick={descargarCsv} disabled={!e.control_ok}>Descargar participantes (CSV)</button>
             {!fin && <button type="button" className="more" style={{ marginTop: 0 }} onClick={verBecas}>Ver becas elegidas</button>}
             <button type="button" className={`more ${s.peligro}`} style={{ marginTop: 0 }} onClick={reiniciar} disabled={girando || !e.control_ok}>Reiniciar</button>
             <button type="button" className="more" style={{ marginTop: 0 }} onClick={salir} disabled={girando}>Salir de la sesión</button>
