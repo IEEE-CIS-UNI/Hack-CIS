@@ -25,3 +25,5 @@
 
 .cursos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .cursos li { padding: 7px 14px; border-radius: 999px; font: 600 .85rem var(--body); color: #e8defe; background: rgba(122, 44, 245, .22); border: 1px solid rgba(182, 156, 255, .4); }
+.config{display:grid;grid-template-columns:1fr 110px auto;gap:12px;align-items:end;margin:14px 0 4px}
+@media (max-width:640px){.config{grid-template-columns:1fr 90px}.config button{grid-column:1/-1}}

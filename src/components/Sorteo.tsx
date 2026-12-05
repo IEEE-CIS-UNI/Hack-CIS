@@ -13,8 +13,8 @@ import { navegador } from "@/lib/supabase";
 import s from "./Sorteo.module.css";
 import { desde } from "@/lib/enlaces";
 
-type Estado = { control_ok: boolean; abierto: boolean; premios: number; titulo: string; admin: boolean; participantes: number; ganadores: string[]; ruleta: string[] | null };
-type Contacto = { orden: number; nombre: string; correo: string; celular: string | null };
+type Estado = { control_ok: boolean; abierto: boolean; premios: number; titulo: string; admin: boolean; solo_pasaporte?: boolean; participantes: number; ganadores: string[]; detalle?: { nombre: string; premio: string | null }[]; ruleta: string[] | null };
+type Contacto = { orden: number; nombre: string; correo: string; celular: string | null; premio?: string | null };
 type Eleccion = { nombre: string; correo: string; celular: string | null; curso: string | null };
 
 const ERRORES: Record<string, string> = {
@@ -26,6 +26,9 @@ const ERRORES: Record<string, string> = {
   control_perdido: "Otra sesión de moderación tomó el control. Esta quedó en solo lectura: usa «Tomar el control» si quieres volver a moderar desde aquí.",
   sorteo_completo: "Ya salieron todos los ganadores.",
   sin_participantes: "No quedan participantes en la ruleta.",
+  premio_invalido: "Escribe el premio (entre 2 y 120 caracteres).",
+  cantidad_invalida: "La cantidad de ganadores va de 1 a 50.",
+  solo_pasaporte: "En la Gran Final se participa completando el pasaporte de stands.",
 };
 // Quién regala los premios del día y qué cursos se pueden elegir. Se elige según el título guardado en la base (sorteo_config).
 const ALIADOS = {
@@ -125,6 +128,7 @@ export default function Sorteo() {
   const [vista, setVista] = useState<string[] | null>(null);
   const [becas, setBecas] = useState<Eleccion[] | null>(null);
   const [ganIdx, setGanIdx] = useState<number | null>(null);
+  const [nPremio, setNPremio] = useState(""); const [nCant, setNCant] = useState("1");
   const pausa = useRef(false);
 
   const cargar = useCallback(async () => {
@@ -207,6 +211,14 @@ export default function Sorteo() {
     requestAnimationFrame(paso);
   }
 
+  async function configurar(ev: React.FormEvent) {
+    ev.preventDefault(); setMsg(null);
+    const { error } = await navegador().rpc("sorteo_configurar", { p_titulo: nPremio, p_cantidad: Number(nCant), p_control: llave() });
+    if (error) { setMsg({ t: "err", x: motivo(error.message) }); return; }
+    setMsg({ t: "ok", x: `Listo: se sortea «${nPremio.trim()}» para ${nCant} ${nCant === "1" ? "ganador" : "ganadores"}.` }); setNPremio(""); setNCant("1"); setPremio(null); setGanIdx(null);
+    await cargar();
+  }
+
   async function verContactos() {
     const { data, error } = await navegador().rpc("sorteo_ganadores_contacto", { p_control: llave() });
     if (error) setMsg({ t: "err", x: motivo(error.message) }); else setContactos(data as Contacto[]);
@@ -228,18 +240,23 @@ export default function Sorteo() {
 
   const faltan = e.premios - e.ganadores.length;
   const aliado = /mayugo/i.test(e.titulo) ? ALIADOS.mayugo : ALIADOS.we;
+  const fin = !!e.solo_pasaporte;
 
   return (
     <div className={s.col}>
       <div className="box">
         <p className="box-h">Se sortean</p>
         <h2 className={s.premio}>{e.titulo}</h2>
+        {fin ? (
+          <p className={s.sub}>Participan quienes completaron su <a href="/pasaporte">pasaporte de stands</a>: con los 8 sellos entras solo a la ruleta. Solo gana quien está en la sala.</p>
+        ) : <>
         <p className={s.sub}>Con el apoyo de <a href={aliado.url} target="_blank" rel="noopener">{aliado.nombre}</a>, aliado de la hackathon. {aliado.elige(e.premios)}</p>
         <ul className={s.cursos}>{aliado.cursos.map((c) => <li key={c}>{c}</li>)}</ul>
         <p className={s.sub}>Participan quienes estén <b>inscritos en el bootcamp desde la web</b> y sigan en la sesión cuando se abra el sorteo.</p>
+        </>}
       </div>
 
-      {!e.admin && (
+      {!e.admin && !fin && (
         <div className="box">
           <p className="box-h">Participar</p>
           {e.abierto ? (
@@ -260,7 +277,7 @@ export default function Sorteo() {
         <div className="box">
           <p className="box-h">Ganadores</p>
           <ol className={s.ganadores}>
-            {e.ganadores.map((g, i) => <li key={i}><Trophy size={16} aria-hidden /> <b>{g}</b></li>)}
+            {e.ganadores.map((g, i) => <li key={i}><Trophy size={16} aria-hidden /> <b>{g}</b>{fin && e.detalle?.[i]?.premio ? ` · ${e.detalle[i].premio}` : ""}</li>)}
           </ol>
           {faltan > 0 && <p className={s.sub}>Faltan {faltan} {faltan === 1 ? "ganador" : "ganadores"}.</p>}
         </div>
@@ -278,12 +295,21 @@ export default function Sorteo() {
           <div className={s.fila}>
             <span className="pill-ok">{e.participantes} participantes</span>
             <span className="pill-ok">{e.ruleta?.length ?? 0} en la ruleta</span>
-            <span className="pill-ok" style={{ opacity: e.abierto ? 1 : .7 }}>{e.abierto ? "registro abierto" : "registro cerrado"}</span>
+            {!fin && <span className="pill-ok" style={{ opacity: e.abierto ? 1 : .7 }}>{e.abierto ? "registro abierto" : "registro cerrado"}</span>}
           </div>
+          {fin && (
+            <form onSubmit={configurar} className={s.config}>
+              <div className={s.campo}><label htmlFor="so-premio">Premio a sortear</label>
+                <input id="so-premio" className="rg-input" required maxLength={120} value={nPremio} onChange={(ev) => setNPremio(ev.target.value)} placeholder="Ej.: Audífonos de RAVN" /></div>
+              <div className={s.campo}><label htmlFor="so-cant">Ganadores</label>
+                <input id="so-cant" className="rg-input" type="number" min={1} max={50} required value={nCant} onChange={(ev) => setNCant(ev.target.value)} /></div>
+              <button type="submit" className="more solid" style={{ marginTop: 0 }} disabled={girando || !e.control_ok}>Poner en juego</button>
+            </form>
+          )}
           <div className="rg-actions">
-            <button type="button" className={`more${e.abierto ? "" : " solid"}`} style={{ marginTop: 0 }} onClick={() => abrir(!e.abierto)} disabled={girando || !e.control_ok}>{e.abierto ? "Cerrar registro" : "Abrir registro"}</button>
+            {!fin && <button type="button" className={`more${e.abierto ? "" : " solid"}`} style={{ marginTop: 0 }} onClick={() => abrir(!e.abierto)} disabled={girando || !e.control_ok}>{e.abierto ? "Cerrar registro" : "Abrir registro"}</button>}
             <button type="button" className="more" style={{ marginTop: 0 }} onClick={verContactos} disabled={!e.control_ok}>Ver contactos de ganadores</button>
-            <button type="button" className="more" style={{ marginTop: 0 }} onClick={verBecas}>Ver becas elegidas</button>
+            {!fin && <button type="button" className="more" style={{ marginTop: 0 }} onClick={verBecas}>Ver becas elegidas</button>}
             <button type="button" className={`more ${s.peligro}`} style={{ marginTop: 0 }} onClick={reiniciar} disabled={girando || !e.control_ok}>Reiniciar</button>
             <button type="button" className="more" style={{ marginTop: 0 }} onClick={salir} disabled={girando}>Salir de la sesión</button>
           </div>
@@ -295,7 +321,7 @@ export default function Sorteo() {
           )}
           {contactos && (
             <ul className={s.contactos}>
-              {contactos.length === 0 ? <li>Aún no hay ganadores.</li> : contactos.map((c) => <li key={c.orden}><b>{c.orden}. {c.nombre}</b> · {c.correo}{c.celular ? ` · ${c.celular}` : ""}</li>)}
+              {contactos.length === 0 ? <li>Aún no hay ganadores.</li> : contactos.map((c) => <li key={c.orden}><b>{c.orden}. {c.nombre}</b>{c.premio ? ` (${c.premio})` : ""} · {c.correo}{c.celular ? ` · ${c.celular}` : ""}</li>)}
             </ul>
           )}
         </div>
