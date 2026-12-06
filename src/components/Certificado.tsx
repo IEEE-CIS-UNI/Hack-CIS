@@ -122,7 +122,7 @@ export default function Certificado() {
           {certs.map((c, i) => <Tarjeta key={c.codigo} c={c} destacada={i === 0 && dos} />)}
         </div>
         {dos && <div className={s.puntos} aria-hidden>{certs.map((c, i) => <i key={c.codigo} className={i === activa ? s.punto : ""} />)}</div>}
-        <p className={s.nota}><ShieldCheck size={14} aria-hidden /> Certificados oficiales de HACK[CIS] UNI 2026, organizado por IEEE CIS UNI y DSC UNI.</p>
+        <p className={s.nota}><ShieldCheck size={14} aria-hidden /> <span>Certificados oficiales de HACK[CIS] UNI 2026, organizado por IEEE CIS UNI y DSC UNI.</span></p>
       </div>
     );
   }
