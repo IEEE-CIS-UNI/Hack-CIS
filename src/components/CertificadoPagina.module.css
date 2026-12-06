@@ -2,8 +2,8 @@
 .kick{font-family:var(--tech);font-size:.64rem;letter-spacing:.32em;text-transform:uppercase;color:var(--lav)}
 .tit{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,7vw,3.6rem);text-transform:uppercase;line-height:1.02;max-width:900px}
 .sub{color:#d9ccff;font-size:1rem;max-width:560px;line-height:1.5}.sub b{color:#fff}
-.nota{display:flex;gap:8px;align-items:flex-start;justify-content:center;color:#a996d6;font-size:.78rem;margin:10px auto 0;max-width:420px;text-align:center}
-.nota svg{flex:none;margin-top:2px}
+.nota{display:flex;flex-direction:column;gap:6px;align-items:center;color:#a996d6;font-size:.78rem;margin:12px auto 0;max-width:400px;text-align:center;line-height:1.5}
+.nota svg{flex:none}
 .nota span{text-wrap:balance}
 .form{display:flex;flex-direction:column;gap:14px;width:100%;max-width:420px;margin-top:10px;text-align:left}
 .form label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--mist)}
