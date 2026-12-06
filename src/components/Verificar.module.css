@@ -1,0 +1,13 @@
+.wrap{max-width:520px;margin:0 auto;padding:30px 0 40px;display:flex;flex-direction:column;gap:14px;text-align:center}
+.kick{font-family:var(--tech);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--lav)}
+.tit{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,8vw,3.2rem);text-transform:uppercase;line-height:1}
+.txt{color:#d9ccff;font-size:.95rem}
+.form{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.form input{padding:14px 16px;border-radius:12px;border:1px solid rgba(182,156,255,.4);background:rgba(12,5,30,.75);color:#fff;font:700 1.1rem var(--tech);letter-spacing:.18em;text-align:center;text-transform:uppercase}
+.form button{justify-content:center}
+.gira{animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+.ok,.no{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 18px;border-radius:16px;margin-top:6px}
+.ok{border:1px solid rgba(125,227,208,.6);background:rgba(20,80,70,.25);color:#7de3d0}.ok p{color:#e9dfff;font-size:.95rem}
+.nombre{font-family:var(--display)!important;font-weight:700;font-size:1.9rem!important;text-transform:uppercase;line-height:1.05;color:#fff!important}
+.det{color:#cdbbff!important}.cod{font:400 .7rem var(--tech)!important;letter-spacing:.2em;color:#a996d6!important}
+.no{border:1px solid rgba(255,140,140,.5);background:rgba(90,20,30,.25);color:#ffb4b4}.no p{color:#e9dfff;font-size:.9rem}

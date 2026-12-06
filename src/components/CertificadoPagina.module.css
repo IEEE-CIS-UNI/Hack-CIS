@@ -1,0 +1,37 @@
+.pagina{max-width:1180px;margin:0 auto;padding:34px 0 50px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.kick{font-family:var(--tech);font-size:.64rem;letter-spacing:.32em;text-transform:uppercase;color:var(--lav)}
+.tit{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,7vw,3.6rem);text-transform:uppercase;line-height:1.02;max-width:900px}
+.sub{color:#d9ccff;font-size:1rem;max-width:560px;line-height:1.5}.sub b{color:#fff}
+.nota{display:flex;gap:7px;align-items:center;color:#a996d6;font-size:.78rem;margin-top:10px;max-width:520px}
+.form{display:flex;flex-direction:column;gap:14px;width:100%;max-width:420px;margin-top:10px;text-align:left}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--mist)}
+.form input{padding:15px 16px;border-radius:12px;border:1px solid rgba(182,156,255,.4);background:rgba(12,5,30,.75);color:#fff;font-size:1.1rem}
+.form .pdf{justify-content:center;text-align:center}
+.aviso{color:#ffd1a8;font-size:.9rem;line-height:1.45}
+.gira{animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+
+/* galería: una columna que se desliza en el celular, dos lado a lado en pantalla grande */
+.galeria{width:100%;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 16px;margin-top:10px;-webkit-overflow-scrolling:touch;justify-content:flex-start}
+.galeria > *{scroll-snap-align:center;flex:0 0 86%}
+.galeria:not(.dos){justify-content:center}.galeria:not(.dos) > *{flex:0 1 760px}
+@media (min-width:980px){.galeria{overflow:visible;justify-content:center}.galeria > *{flex:1 1 0;min-width:0}.galeria:not(.dos) > *{flex:0 1 760px}}
+.puntos{display:flex;gap:7px}.puntos i{width:8px;height:8px;border-radius:50%;background:rgba(182,156,255,.35)}.puntos i.punto{background:#b69cff;width:22px;border-radius:6px}
+@media (min-width:980px){.puntos{display:none}}
+
+.tarjeta{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:20px;background:linear-gradient(160deg,rgba(40,16,92,.85),rgba(12,5,30,.9));border:1px solid rgba(182,156,255,.28);box-shadow:0 24px 60px rgba(0,0,0,.5);text-align:left}
+.destacada{border-color:rgba(182,156,255,.7);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 50px rgba(138,84,255,.28)}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sello{font-family:var(--tech);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#cdbbff;padding:7px 12px;border:1px solid rgba(182,156,255,.45);border-radius:30px;background:rgba(122,44,245,.18)}
+.selloPuesto{color:#fff;border-color:#b69cff;background:rgba(138,84,255,.35)}
+.codigo{font-family:var(--tech);font-size:.58rem;letter-spacing:.18em;color:#a996d6}
+.vista{width:100%;overflow:hidden;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.escala{width:1123px;height:793px;transform-origin:top left}
+.botones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.botones{grid-template-columns:1fr}}
+.pdf,.img{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:0;cursor:pointer;text-align:left;color:#fff;transition:transform .15s,filter .15s,box-shadow .15s}
+.pdf span,.img span{display:flex;flex-direction:column;line-height:1.2}.pdf b,.img b{font-size:1rem}.pdf small,.img small{font-size:.72rem;opacity:.8;margin-top:2px}
+.pdf{background:linear-gradient(135deg,#8a4dff,#5a1dcc);box-shadow:0 8px 24px rgba(106,47,224,.5)}
+.img{background:rgba(255,255,255,.07);border:1.5px solid rgba(182,156,255,.55)}
+.pdf:hover:not(:disabled),.img:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12)}
+.pdf:disabled,.img:disabled{opacity:.7;cursor:progress}
+.fallo{color:#ffb4b4;font-size:.85rem}
