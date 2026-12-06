@@ -42,9 +42,12 @@ export default function CertificadoHoja({ c }: { c: Cert }) {
     setTam(t);
   }, [c.nombre]);
   return (
-    <div className={s.hoja}>
+    <div className={`${s.hoja} ${pu && c.puesto ? s[`p${c.puesto}`] : ""}`}>
+      {pu && <i className={s.marco} aria-hidden />}
+      <div className={pu ? s.cont : s.plano}>
       <div className={s.est} aria-hidden>{ESTRELLAS.map((e, i) => <i key={i} style={{ left: `${e.l}%`, top: `${e.t}%`, width: e.d, height: e.d, opacity: e.o }} />)}</div>
       <div className={s.gigante} aria-hidden>{"AGENTIC\nERA"}</div>
+      {pu && <div className={s.num} aria-hidden>{c.puesto}</div>}
       <i className={`${s.aro} ${s.aroB}`} /><i className={s.aro} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={s.robot} src="/certificado/robot.png" alt="" />
@@ -52,12 +55,12 @@ export default function CertificadoHoja({ c }: { c: Cert }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logos/ieee-cis-uni.webp" alt="IEEE CIS UNI" /><span /><img className={s.d} src="/logos/dsc-uni.webp" alt="DSC UNI" />
       </div>
-      <p className={s.ev}>HACK[CIS] UNI 2026 · GRAN FINAL</p>
+      <p className={s.ev}>{pu ? `TRACK ${t.nombre.toUpperCase()} · GRAN FINAL` : "HACK[CIS] UNI 2026 · GRAN FINAL"}</p>
       <p className={s.t1}>Certificado de</p>
       <p className={`${s.t2} ${pu ? s.chico : ""}`}>{pu ? pu.titulo : "Participación"}</p>
       <p className={s.se}>Se otorga a</p>
       <div ref={nom} className={s.nom} style={{ fontSize: tam }} role="heading" aria-level={2}>{c.nombre}</div>
-      <p className={s.txt}>
+      <p className={s.txt} style={{ top: 386 + tam + 13 + 28 }}>
         {pu ? (
           <>por obtener el <b>{pu.ordinal} puesto</b> del track <b>{t.nombre}</b> como integrante del equipo <b>{c.equipo}</b> en la hackathon de inteligencia artificial agéntica <b>The Agentic Era</b>, con el reto de <b>{t.sponsor}</b>.</>
         ) : (
@@ -79,6 +82,7 @@ export default function CertificadoHoja({ c }: { c: Cert }) {
       </div>
       <div className={s.cod}>Certificado N°<b>{c.codigo}</b>Verifícalo en hackcis.lat/verificar</div>
       <div className={s.dato}>Lima · Auditorio FIEE-UNI<b>5 DE DICIEMBRE DE 2026</b></div>
+      </div>
     </div>
   );
 }
