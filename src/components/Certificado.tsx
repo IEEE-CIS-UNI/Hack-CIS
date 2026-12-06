@@ -18,7 +18,7 @@ const archivo = (c: Cert, ext: string) =>
 const nombreTrack: Record<string, string> = { energia: "Energía", cloud: "Educación", fintech: "Fintech" };
 const PUESTO = ["", "Primer puesto", "Segundo puesto", "Tercer puesto"];
 
-function Tarjeta({ c, destacada }: { c: Cert; destacada: boolean }) {
+function Tarjeta({ c, destacada, firmas }: { c: Cert; destacada: boolean; firmas: Record<string, string> }) {
   const caja = useRef<HTMLDivElement>(null);
   const hoja = useRef<HTMLDivElement>(null);
   const [escala, setEscala] = useState(0.4);
@@ -70,7 +70,7 @@ function Tarjeta({ c, destacada }: { c: Cert; destacada: boolean }) {
         <span className={s.codigo}>{c.codigo}</span>
       </header>
       <div ref={caja} className={s.vista} style={{ height: ALTO * escala }}>
-        <div className={s.escala} style={{ transform: `scale(${escala})` }}><div ref={hoja}><CertificadoHoja c={c} /></div></div>
+        <div className={s.escala} style={{ transform: `scale(${escala})` }}><div ref={hoja}><CertificadoHoja c={c} firmas={firmas} /></div></div>
       </div>
       <div className={s.botones}>
         <button type="button" className={s.pdf} onClick={() => exportar("pdf")} disabled={!!haciendo}>
@@ -94,6 +94,7 @@ export default function Certificado() {
   const [cargando, setCargando] = useState(false);
   const [aviso, setAviso] = useState("");
   const [certs, setCerts] = useState<Cert[] | null>(null);
+  const [firmas, setFirmas] = useState<Record<string, string>>({});
   const [activa, setActiva] = useState(0);
   const galeria = useRef<HTMLDivElement>(null);
 
@@ -103,7 +104,7 @@ export default function Certificado() {
     try {
       const r = await fetch("/api/certificado", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dni, correo: pedirCorreo ? correo : "" }) });
       const d = await r.json();
-      if (d.ok) { setCerts(d.certificados); return; }
+      if (d.ok) { setFirmas(d.firmas ?? {}); setCerts(d.certificados); return; }
       if (d.pedirCorreo) setPedirCorreo(true);
       setAviso(d.motivo ?? "No pudimos buscar tu certificado.");
     } catch { setAviso("No pudimos conectarnos. Revisa tu internet e inténtalo de nuevo."); }
@@ -119,7 +120,7 @@ export default function Certificado() {
         <h1 className={s.tit}>{nombre}, {dos ? "tienes 2 certificados" : "este es tu certificado"}</h1>
         <p className={s.sub}>Descárgalos en PDF para imprimir o en imagen para compartir. Cada uno tiene su código para verificarlo en <b>hackcis.lat/verificar</b>.</p>
         <div ref={galeria} className={`${s.galeria} ${dos ? s.dos : ""}`} onScroll={(e) => { const el = e.currentTarget; setActiva(Math.round(el.scrollLeft / (el.clientWidth * 0.86))); }}>
-          {certs.map((c, i) => <Tarjeta key={c.codigo} c={c} destacada={i === 0 && dos} />)}
+          {certs.map((c, i) => <Tarjeta key={c.codigo} c={c} destacada={i === 0 && dos} firmas={firmas} />)}
         </div>
         {dos && <div className={s.puntos} aria-hidden>{certs.map((c, i) => <i key={c.codigo} className={i === activa ? s.punto : ""} />)}</div>}
         <p className={s.nota}><ShieldCheck size={14} aria-hidden /> <span>Certificados oficiales de HACK[CIS] UNI 2026, organizado por IEEE CIS UNI y DSC UNI.</span></p>

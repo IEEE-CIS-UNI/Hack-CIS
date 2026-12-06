@@ -13,10 +13,10 @@ const PUESTOS: Record<number, { titulo: string; ordinal: string }> = {
   3: { titulo: "Tercer puesto", ordinal: "tercer" },
 };
 
-/** Firmas del certificado. Para poner la firma, sube el PNG (fondo transparente, letra clara o blanca) a public/firmas y pon su ruta en `img`. */
-export const FIRMAS: { nombre: string; cargo: string; img?: string }[] = [
-  { nombre: "Brenda Antara", cargo: "Presidenta de IEEE CIS UNI", img: "/firmas/brenda-antara.png" },
-  { nombre: "Alexandra Cornejo", cargo: "Vicepresidenta de DSC UNI" },
+/** Firmas del certificado. Las imágenes de las firmas NO están en el repo: viven en la tabla certificado_firmas y llegan con la respuesta de /api/certificado. */
+export const FIRMAS: { clave: string; nombre: string; cargo: string; alto?: number }[] = [
+  { clave: "brenda", nombre: "Brenda Antara", cargo: "Presidenta de IEEE CIS UNI" },
+  { clave: "alexandra", nombre: "Alexandra Cornejo", cargo: "Vicepresidenta de DSC UNI", alto: 78 },
 ];
 
 const TRACKS: Record<string, { nombre: string; sponsor: string; logo: string }> = {
@@ -27,7 +27,7 @@ const TRACKS: Record<string, { nombre: string; sponsor: string; logo: string }> 
 const frac = (x: number) => x - Math.floor(x);
 const ESTRELLAS = Array.from({ length: 120 }, (_, i) => ({ l: frac(i * 0.618034) * 100, t: frac(i * 0.754877 + 0.2) * 100, d: 1 + (i % 3), o: 0.25 + (i % 5) * 0.12 }));
 
-export default function CertificadoHoja({ c }: { c: Cert }) {
+export default function CertificadoHoja({ c, firmas }: { c: Cert; firmas?: Record<string, string> }) {
   const t = TRACKS[c.track] ?? TRACKS.energia;
   const org = c.tipo === "organizador";
   const pu = c.tipo === "puesto" && c.puesto ? PUESTOS[c.puesto] : null;
@@ -73,7 +73,7 @@ export default function CertificadoHoja({ c }: { c: Cert }) {
       <div className={s.firmas}>
         {FIRMAS.map((f) => (
           <div key={f.nombre} className={s.firma}>
-            <div className={s.hueco}>{/* eslint-disable-next-line @next/next/no-img-element */}{f.img && <img src={f.img} alt={`Firma de ${f.nombre}`} />}</div>
+            <div className={s.hueco}>{/* eslint-disable-next-line @next/next/no-img-element */}{firmas?.[f.clave] && <img style={f.alto ? { maxHeight: f.alto } : undefined} src={firmas[f.clave]} alt={`Firma de ${f.nombre}`} />}</div>
             <div className={s.raya} /><b>{f.nombre}</b><span>{f.cargo}</span>
           </div>
         ))}

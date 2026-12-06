@@ -31,11 +31,13 @@ export async function POST(req: Request) {
   const sb = createClient(SUPABASE_URL, SUPABASE_CLAVE, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
   const hash = hashDni(dni.dni);
 
+  const firmasDe = async () => { const { data } = await sb.rpc("certificado_firmas", { p_secreto: secreto }); return (data ?? {}) as Record<string, string>; };
+
   if (!correo) {
     const { data, error } = await sb.rpc("certificado_por_dni", { p_secreto: secreto, p_hash: hash });
     if (error) { console.error("[certificado]", error.message); return json({ ok: false, motivo: "No pudimos buscar tu certificado. Inténtalo en un momento." }, 500); }
     if (!data) return json({ ok: false, pedirCorreo: true, motivo: "No encontramos un certificado con ese DNI. Si no tenemos tu DNI registrado, escribe el correo con el que te inscribiste y lo registramos." }, 404);
-    return json({ ok: true, certificados: data });
+    return json({ ok: true, certificados: data, firmas: await firmasDe() });
   }
 
   const { data, error } = await sb.rpc("certificado_por_correo", { p_secreto: secreto, p_correo: correo, p_hash: hash });
@@ -46,5 +48,5 @@ export async function POST(req: Request) {
     return json({ ok: false, motivo: "No pudimos buscar tu certificado. Inténtalo en un momento." }, 500);
   }
   if (!data) return json({ ok: false, pedirCorreo: true, motivo: "No encontramos un certificado con ese correo. Usa el correo con el que te inscribiste al hackathon." }, 404);
-  return json({ ok: true, certificados: data, registrado: true });
+  return json({ ok: true, certificados: data, firmas: await firmasDe(), registrado: true });
 }
