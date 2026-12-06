@@ -75,7 +75,7 @@ export default function CertificadoHoja({ c }: { c: Cert }) {
       </div>
       <div className={s.sp}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={s.w} src="/logos/ravn.svg" alt="RAVN" /><img src={`/logos/${t.logo}`} alt={t.sponsor} />
+        <img className={s.w} src="/logos/ravn.svg" alt="RAVN" /><img src={`/logos/${t.logo}`} alt={t.sponsor} style={{ height: c.track === "fintech" ? 44 : 28 }} />
       </div>
       <div className={s.cod}>Certificado N°<b>{c.codigo}</b>Verifícalo en hackcis.lat/verificar</div>
       <div className={s.dato}>Lima · Auditorio FIEE-UNI<b>5 DE DICIEMBRE DE 2026</b></div>

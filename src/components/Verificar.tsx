@@ -33,7 +33,7 @@ export default function Verificar({ inicial }: { inicial: string }) {
       <p className={s.txt}>Escribe el código que aparece abajo a la izquierda del certificado.</p>
       <form className={s.form} onSubmit={(e) => { e.preventDefault(); void buscar(codigo); }}>
         <input value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="HCIS-26-XXXXXX" autoCapitalize="characters" autoComplete="off" spellCheck={false} aria-label="Código del certificado" />
-        <button type="submit" className="btn" disabled={cargando}>{cargando ? <Loader2 className={s.gira} size={16} aria-hidden /> : "Verificar"}</button>
+        <button type="submit" disabled={cargando}>{cargando ? <Loader2 className={s.gira} size={16} aria-hidden /> : "Verificar"}</button>
       </form>
       {res && typeof res === "object" && (
         <div className={s.ok} role="status">
