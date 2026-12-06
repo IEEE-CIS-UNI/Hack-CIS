@@ -30,3 +30,21 @@
 .cinta{position:absolute;left:450px;width:617px;top:84px;text-align:center;font:400 10px var(--tech,Michroma);letter-spacing:.5em;color:var(--lt);padding-left:.5em}
 .marco{position:absolute;inset:14px;border:1.5px solid rgba(182,156,255,.7);pointer-events:none}.marco::after{content:"";position:absolute;inset:6px;border:1px solid rgba(182,156,255,.3)}
 .plano,.cont{position:absolute;inset:0}.cont{transform:scale(.965);transform-origin:50% 50%}
+.largo{font-size:80px!important;top:192px!important}
+
+
+
+.flip{background:radial-gradient(620px 520px at 78% 62%,var(--g1) 0,var(--g2) 38%,transparent 72%),radial-gradient(700px 400px at 0 0,var(--g3),transparent 70%),#07030f}
+.flip .robot{left:auto;right:50px}
+.flip .aro{left:721px}.flip .aroB{left:668px}
+.flip .org{right:auto;left:56px}
+.flip .ev,.flip .t1,.flip .t2,.flip .se,.flip .nom,.flip .txt,.flip .firmas{left:56px}
+.flip .sp{left:56px;width:617px;justify-content:center}
+.flip .num{left:auto;right:30px;top:150px;font-size:640px}
+.flip .cod{left:auto;right:56px;text-align:right}
+.flip .dato{right:auto;left:44px;text-align:left}
+.izq .ev,.izq .t1,.izq .t2,.izq .se,.izq .nom,.izq .txt{text-align:left}
+.izq .nom::after{margin-left:0;width:60%;background:linear-gradient(90deg,var(--lt),var(--ac),transparent)}
+.izq .firmas{justify-content:flex-start}
+.izq .largo{font-size:96px!important;top:188px!important}
+.p1 .t2,.p2 .t2,.p3 .t2{background:linear-gradient(180deg,#fff 18%,#e9deff 55%,#b69cff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(3px 3px 0 var(--ac)) drop-shadow(6px 6px 0 var(--ac2)) drop-shadow(9px 9px 0 var(--ac3)) drop-shadow(0 0 22px rgba(var(--gl),.95))}

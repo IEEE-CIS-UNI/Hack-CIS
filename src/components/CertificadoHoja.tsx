@@ -5,7 +5,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import s from "./Certificado.module.css";
 
-export type Cert = { codigo: string; nombre: string; equipo: string; track: string; finalista: boolean; tipo?: "participacion" | "puesto"; puesto?: number | null };
+export type Cert = { codigo: string; nombre: string; equipo: string; track: string; finalista: boolean; tipo?: "participacion" | "puesto" | "organizador"; puesto?: number | null };
 
 const PUESTOS: Record<number, { titulo: string; ordinal: string }> = {
   1: { titulo: "Primer puesto", ordinal: "primer" },
@@ -29,6 +29,7 @@ const ESTRELLAS = Array.from({ length: 120 }, (_, i) => ({ l: frac(i * 0.618034)
 
 export default function CertificadoHoja({ c }: { c: Cert }) {
   const t = TRACKS[c.track] ?? TRACKS.energia;
+  const org = c.tipo === "organizador";
   const pu = c.tipo === "puesto" && c.puesto ? PUESTOS[c.puesto] : null;
   // El nombre se achica hasta caber en una línea (617 px de ancho útil).
   const nom = useRef<HTMLDivElement>(null);
@@ -40,14 +41,13 @@ export default function CertificadoHoja({ c }: { c: Cert }) {
     e.style.fontSize = `${t}px`;
     while (e.scrollWidth > 600 && t > 30) { t -= 2; e.style.fontSize = `${t}px`; }
     setTam(t);
-  }, [c.nombre]);
+  }, [c.nombre, org]);
   return (
-    <div className={`${s.hoja} ${pu && c.puesto ? s[`p${c.puesto}`] : ""}`}>
-      {pu && <i className={s.marco} aria-hidden />}
-      <div className={pu ? s.cont : s.plano}>
+    <div className={`${s.hoja} ${pu && c.puesto ? s[`p${c.puesto}`] : ""} ${s.flip} ${org ? s.izq : ""}`}>
+      {(pu || org) && <i className={s.marco} aria-hidden />}
+      <div className={pu || org ? s.cont : s.plano}>
       <div className={s.est} aria-hidden>{ESTRELLAS.map((e, i) => <i key={i} style={{ left: `${e.l}%`, top: `${e.t}%`, width: e.d, height: e.d, opacity: e.o }} />)}</div>
-      <div className={s.gigante} aria-hidden>{"AGENTIC\nERA"}</div>
-      {pu && <div className={s.num} aria-hidden>{c.puesto}</div>}
+      <div className={s.gigante} aria-hidden>{org ? "" : "AGENTIC\nERA"}</div>
       <i className={`${s.aro} ${s.aroB}`} /><i className={s.aro} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={s.robot} src="/certificado/robot.png" alt="" />
@@ -55,13 +55,15 @@ export default function CertificadoHoja({ c }: { c: Cert }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logos/ieee-cis-uni.webp" alt="IEEE CIS UNI" /><span /><img className={s.d} src="/logos/dsc-uni.webp" alt="DSC UNI" />
       </div>
-      <p className={s.ev}>{pu ? `TRACK ${t.nombre.toUpperCase()} · GRAN FINAL` : "HACK[CIS] UNI 2026 · GRAN FINAL"}</p>
-      <p className={s.t1}>Certificado de</p>
-      <p className={`${s.t2} ${pu ? s.chico : ""}`}>{pu ? pu.titulo : "Participación"}</p>
+      <p className={s.ev}>{org ? "EQUIPO ORGANIZADOR · GRAN FINAL" : pu ? `TRACK ${t.nombre.toUpperCase()} · GRAN FINAL` : "HACK[CIS] UNI 2026 · GRAN FINAL"}</p>
+      <p className={s.t1}>{org ? "Certificado a la" : "Certificado de"}</p>
+      <p className={`${s.t2} ${org ? s.largo : pu ? s.chico : ""}`}>{org ? "Organización" : pu ? pu.titulo : "Participación"}</p>
       <p className={s.se}>Se otorga a</p>
       <div ref={nom} className={s.nom} style={{ fontSize: tam }} role="heading" aria-level={2}>{c.nombre}</div>
       <p className={s.txt} style={{ top: 386 + tam + 13 + 28 }}>
-        {pu ? (
+        {org ? (
+          <>por haber hecho posible <b>HACK[CIS] UNI 2026</b>, la hackathon de inteligencia artificial agéntica <b>The&nbsp;Agentic&nbsp;Era</b>, y por su entrega como parte del equipo organizador de <b>IEEE&nbsp;CIS&nbsp;UNI</b> y <b>DSC&nbsp;UNI</b>.</>
+        ) : pu ? (
           <>por obtener el <b>{pu.ordinal} puesto</b> del track <b>{t.nombre}</b> como integrante del equipo <b>{c.equipo}</b> en la hackathon de inteligencia artificial agéntica <b>The Agentic Era</b>, con el reto de <b>{t.sponsor}</b>.</>
         ) : (
           <>por construir <b>{c.equipo}</b> en la hackathon de inteligencia artificial agéntica <b>The Agentic Era</b>
@@ -76,10 +78,10 @@ export default function CertificadoHoja({ c }: { c: Cert }) {
           </div>
         ))}
       </div>
-      <div className={s.sp}>
+      {!org && <div className={s.sp}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={s.w} src="/logos/ravn.svg" alt="RAVN" /><img src={`/logos/${t.logo}`} alt={t.sponsor} style={{ height: c.track === "fintech" ? 32 : 21 }} />
-      </div>
+      </div>}
       <div className={s.cod}>Certificado N°<b>{c.codigo}</b>Verifícalo en hackcis.lat/verificar</div>
       <div className={s.dato}>Lima · Auditorio FIEE-UNI<b>5 DE DICIEMBRE DE 2026</b></div>
       </div>
