@@ -1,0 +1,38 @@
+/* Póster fijo de 1080 px de ancho (feed 1080×1350 o historia 1080×1920). Se renderiza fuera de pantalla y se exporta a PNG/PDF. */
+.poster{position:relative;width:1080px;overflow:hidden;color:#fff;font-family:var(--body);background:#08030f}
+.fondo{position:absolute;inset:0;background:
+ radial-gradient(900px 620px at 50% 14%,rgba(77,227,255,.22),transparent 70%),
+ radial-gradient(1000px 900px at 50% 100%,rgba(122,44,245,.55),transparent 70%),
+ linear-gradient(180deg,#0c0420,#160636 60%,#0a0318)}
+.estrellas{position:absolute;inset:0;background-image:
+ radial-gradient(2px 2px at 8% 12%,#fff,transparent),radial-gradient(2px 2px at 22% 34%,#b69cff,transparent),
+ radial-gradient(3px 3px at 88% 9%,#fff,transparent),radial-gradient(2px 2px at 75% 28%,#4de3ff,transparent),
+ radial-gradient(2px 2px at 94% 46%,#fff,transparent),radial-gradient(2px 2px at 5% 58%,#4de3ff,transparent),
+ radial-gradient(3px 3px at 14% 80%,#fff,transparent),radial-gradient(2px 2px at 90% 72%,#b69cff,transparent),
+ radial-gradient(2px 2px at 55% 6%,#fff,transparent),radial-gradient(2px 2px at 40% 90%,#fff,transparent);opacity:.85}
+.contenido{position:relative;height:100%;display:flex;flex-direction:column;padding:76px 72px 64px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--display);font-weight:700;font-size:52px;line-height:1;letter-spacing:.02em}
+.logo b{color:var(--lav);font-weight:700}
+.logo small{display:block;margin-top:8px;font-family:var(--tech);font-weight:400;font-size:15px;letter-spacing:.34em;color:var(--mist);opacity:.8}
+.fecha{font-family:var(--tech);font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:var(--lav);text-align:right;line-height:1.6}
+.titulo{margin-top:44px}
+.tag{font-family:var(--tech);font-size:22px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan)}
+.track{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:170px;line-height:.9;margin-top:10px;letter-spacing:.005em}
+.podio{flex:1;display:grid;grid-template-columns:1fr 1.14fr 1fr;align-items:end;gap:22px;margin-top:20px;min-height:0}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+.robot{display:block;height:auto;position:relative;z-index:2;margin-bottom:-14px;filter:drop-shadow(0 22px 26px rgba(0,0,0,.55))}
+.nombre{position:relative;z-index:3;text-align:center;font-weight:800;font-size:46px;line-height:1.05;margin:6px 0 16px;text-shadow:0 3px 14px #000;max-width:100%;word-break:break-word}
+.first .nombre{font-size:60px}
+.barra{width:100%;border-radius:26px 26px 6px 6px;background:linear-gradient(180deg,#8f55f8,#4d17c2);border:2px solid rgba(255,255,255,.22);box-shadow:0 0 50px rgba(122,44,245,.55);display:flex;flex-direction:column;align-items:center;padding-top:22px}
+.first .barra{background:linear-gradient(180deg,#b69cff,#7a2cf5);box-shadow:0 0 80px rgba(77,227,255,.5)}
+.num{font-family:var(--display);font-weight:700;font-size:120px;line-height:.9}
+.pts{margin-top:12px;font-family:var(--tech);font-size:27px;letter-spacing:.08em;white-space:nowrap}
+.resto{margin-top:30px;display:flex;flex-direction:column;gap:16px}
+.fila{display:grid;grid-template-columns:64px 1fr 96px;align-items:center;gap:18px}
+.fila .n{font-family:var(--tech);font-size:22px;letter-spacing:.12em;color:var(--mist)}
+.carril{position:relative;height:56px;border-radius:14px;background:rgba(255,255,255,.08);overflow:hidden}
+.relleno{position:absolute;inset:0 auto 0 0;border-radius:14px;background:linear-gradient(90deg,#4d17c2,#4de3ff)}
+.carril span{position:relative;display:block;line-height:56px;padding-left:26px;font-size:28px;font-weight:700;white-space:nowrap}
+.fila .v{font-family:var(--tech);font-size:24px;color:var(--mist);text-align:right}
+.pie{margin-top:36px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16);display:flex;justify-content:space-between;font-family:var(--tech);font-size:17px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
