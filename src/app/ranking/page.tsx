@@ -64,10 +64,6 @@ export default function RankingPage() {
             Así quedaron los equipos de HACK[CIS] UNI 2026 · The Agentic Era. Puntaje total de los tres
             jurados. Felicitaciones a todos los finalistas.
           </p>
-          <p className="mt-6 max-w-2xl rounded-xl border border-lavender/40 bg-lavender/10 px-4 py-3 text-sm text-mist">
-            <strong className="text-white">Aviso:</strong> en las imágenes que compartimos antes hay errores de tipeo en
-            algunos nombres de equipos. Los nombres de esta página son los correctos.
-          </p>
           <Ranking pistas={PISTAS} />
         </div>
       </main>
