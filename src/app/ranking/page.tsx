@@ -40,7 +40,7 @@ const PISTAS: PistaRanking[] = [
     poses: ["celebra", "pulgar", "dedo"],
     equipos: [
       { nombre: "4for", puntos: 240 },
-      { nombre: "AI Togue", puntos: 204 },
+      { nombre: "AI Toque", puntos: 204 },
       { nombre: "Los Pampitos", puntos: 195 },
       { nombre: "The Clouders", puntos: 166 },
       { nombre: "EPSPES", puntos: 161 },
