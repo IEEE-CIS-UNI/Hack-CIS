@@ -18,9 +18,9 @@ const PISTAS: PistaRanking[] = [
     poses: ["celebra", "pulgar", "dedo"],
     equipos: [
       { nombre: "iwi", puntos: 220.5 },
-      { nombre: "Gurus", puntos: 208.5 },
-      { nombre: "Software F", puntos: 172.5 },
-      { nombre: "FwiOps", puntos: 170.5 },
+      { nombre: "Gurús Mágicos", puntos: 208.5 },
+      { nombre: "Software Factory", puntos: 172.5 },
+      { nombre: "FisiOps", puntos: 170.5 },
       { nombre: "Full Gemini", puntos: 163 },
     ],
   },
@@ -29,8 +29,8 @@ const PISTAS: PistaRanking[] = [
     max: 250,
     poses: ["celebra", "saluda", "senala"],
     equipos: [
-      { nombre: "Tecmaster AI", puntos: 229 },
-      { nombre: "Kipulabs", puntos: 200 },
+      { nombre: "Tecmasters IA", puntos: 229 },
+      { nombre: "Kipu Labs", puntos: 200 },
       { nombre: "ProblemIA", puntos: 163 },
     ],
   },
@@ -41,9 +41,9 @@ const PISTAS: PistaRanking[] = [
     equipos: [
       { nombre: "4for", puntos: 240 },
       { nombre: "AI Toque", puntos: 204 },
-      { nombre: "Los Pampitos", puntos: 195 },
-      { nombre: "The Clouders", puntos: 166 },
-      { nombre: "EPSPES", puntos: 161 },
+      { nombre: "Los Prompteros", puntos: 195 },
+      { nombre: "The Clauders", puntos: 166 },
+      { nombre: "El problema siempre fue el punto y coma", puntos: 161 },
     ],
   },
 ];
@@ -63,6 +63,10 @@ export default function RankingPage() {
           <p className="mt-5 max-w-2xl text-lg text-mist/85">
             Así quedaron los equipos de HACK[CIS] UNI 2026 · The Agentic Era. Puntaje total de los tres
             jurados. Felicitaciones a todos los finalistas.
+          </p>
+          <p className="mt-6 max-w-2xl rounded-xl border border-lavender/40 bg-lavender/10 px-4 py-3 text-sm text-mist">
+            <strong className="text-white">Aviso:</strong> en las imágenes que compartimos antes hay errores de tipeo en
+            algunos nombres de equipos. Los nombres de esta página son los correctos.
           </p>
           <Ranking pistas={PISTAS} />
         </div>
